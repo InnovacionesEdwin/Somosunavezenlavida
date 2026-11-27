@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amor Jurásico — Contigo cada día, Naciste el 16/10/2000</title>
+  <title>Amor Jurásico — Contigo cada día, desde el 16/10/2000</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -213,7 +213,7 @@
         </div>
         <div>
           <span class="text-xs uppercase tracking-widest text-dino-mint font-semibold block">Edición Eterna • Desde el 16/10/2000</span>
-          <h1 class="font-serif text-lg sm:text-xl font-bold text-dino-cream">Amor Dino-Jurásico</h1>
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-dino-cream">Amor Jurásico</h1>
         </div>
       </div>
 
@@ -549,7 +549,7 @@
           </div>
           <h2 class="font-serif text-2xl font-bold text-dino-cream">Huevo Sorpresa Jurásico</h2>
           <p class="text-xs sm:text-sm text-dino-sage mt-1">
-            Toca el huevo varias veces para romper el cascarón y descubrir un dino bebé con un vale especial para ti.
+            Toca el huevo varias veces para romper el cascarón y descubrir tu frase de hoy y un dino bebé con un vale especial para ti.
           </p>
         </div>
 
@@ -577,6 +577,7 @@
 
           <!-- Estado 2: Dino Revelado + Cupón (Oculto inicialmente) -->
           <div id="egg-reward-view" class="hidden text-center animate-fade-in">
+            <p id="egg-phrase" class="font-serif italic text-base text-dino-gold mb-3" aria-live="polite"></p>
             <div id="reward-dino-icon" class="w-24 h-24 mx-auto mb-2 flex items-center justify-center"></div>
             <span class="inline-block text-[10px] uppercase tracking-widest bg-dino-gold text-dino-deep font-bold px-2.5 py-0.5 rounded-full mb-1">
               ¡Vale Jurásico Desbloqueado!
@@ -807,10 +808,10 @@
       <section class="lg:col-span-12 bento-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Nuestra Familia Dinosaurio</span>
-            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Un video de lo que alguna vez soñamos, <span class="js-her-name text-dino-mint">Mi Amor</span> 🎶🦕</h2>
+            <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Banda Sonora de Nuestro Amor</span>
+            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Una canción dedicada para ti, <span class="js-her-name text-dino-mint">Mi Amor</span> 🎶🦕</h2>
             <p class="text-xs sm:text-sm text-dino-sage mt-1">
-              Dale play y mira cada momento desde el inicio hasta el minuto 1:45 pensando en todo lo que siento por ti.
+              Dale play y escucha cada palabra desde el inicio hasta el minuto 1:45 pensando en todo lo que siento por ti.
             </p>
           </div>
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dino-deep/80 border border-dino-mint/30 text-dino-mint text-xs font-medium self-start sm:self-auto">
@@ -856,7 +857,7 @@
 
     <!-- Footer -->
     <footer class="mt-10 pt-6 border-t border-dino-sage/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dino-sage">
-      <p>Hecho con amor eterno para <span class="js-her-name text-dino-cream font-medium">Mi Dino Amor</span> • Contigo cada día, desde el 16/10/2000 por siempre</p>
+      <p>Hecho con amor eterno para <span class="js-her-name text-dino-cream font-medium">Mi Amor</span> • Contigo cada día, desde el 16/10/2000 por siempre</p>
       <button onclick="document.getElementById('modal-settings').classList.remove('hidden')" class="underline hover:text-dino-mint transition-colors cursor-pointer">
         Personalizar nuestros nombres
       </button>
@@ -883,7 +884,7 @@
       <div class="pt-4 border-t border-dino-deep/15 flex items-center justify-between">
         <span class="text-xs font-medium text-dino-moss">Con amor, <strong class="js-my-name text-dino-deep">Tu Dino Favorito</strong></span>
         <button onclick="closeLetterModal(); triggerRawrShower(14);" class="px-4 py-2 rounded-xl bg-dino-deep text-dino-cream hover:bg-dino-moss text-xs font-semibold transition-colors cursor-pointer">
-          El dia que ya no este guardame en el Dino-Corazón 💚
+          Guardar en mi corazón 💚
         </button>
       </div>
     </div>
@@ -1391,6 +1392,31 @@
       }
     ];
 
+    // Frase del huevo: 20 x 19 = 380 combinaciones, una distinta por día antes de repetir
+    const eggStarts = [
+      'Hoy nació un dino para decirte que', 'Dentro de este huevo guardé un secreto:', 'Mi corazón quiere que sepas que',
+      'Antes de que termine el día, recuerda que', 'Este cascarón se rompió para contarte que', 'Un dino bebé me pidió decirte que',
+      'Por si hoy no te lo han dicho,', 'Con un rugido bajito te cuento que', 'La noticia más bonita de hoy es que',
+      'Si hoy dudas de algo, que no sea de que', 'Abre bien el corazón:', 'Guardado en ámbar y solo para ti:',
+      'Desde mi rincón jurásico te recuerdo que', 'No hace falta una fecha especial para decirte que', 'Entre todas las cosas que sé,',
+      'Para sacarte una sonrisa:', 'Hoy quiero que tengas presente que', 'Aunque el día sea largo,',
+      'El mensaje que traía este huevo es que', 'Con todo mi cariño te digo que'
+    ];
+    const eggEnds = [
+      'tu sonrisa me alegra la vida.', 'te elijo con todo el corazón.', 'estoy muy orgulloso de ti.',
+      'contigo me siento en casa.', 'eres mi persona favorita.', 'me encanta compartir la vida contigo.',
+      'mereces todo lo bonito de este mundo.', 'pienso en ti con muchísimo cariño.', 'tu forma de ser me enamora.',
+      'siempre quiero ser tu equipo.', 'haces especiales los momentos sencillos.', 'te quiero tal como eres.',
+      'mi abrazo siempre tiene un lugar para ti.', 'eres muy importante para mí.', 'quiero seguir sumando recuerdos contigo.',
+      'tu felicidad me importa muchísimo.', 'a tu lado todo se siente más bonito.', 'admiro la fuerza que llevas dentro.',
+      'te amo muchísimo. ¡Rawr!'
+    ];
+
+    function eggPhraseForDate(d) {
+      const n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+      return `${eggStarts[n % eggStarts.length]} ${eggEnds[n % eggEnds.length]}`;
+    }
+
     const eggBtn = document.getElementById('dino-egg-btn');
     const eggSvg = document.getElementById('egg-svg');
     const eggBadge = document.getElementById('egg-taps-badge');
@@ -1421,6 +1447,7 @@
         document.getElementById('reward-title').textContent = reward.title;
         document.getElementById('reward-desc').innerHTML = `${reward.desc} Válido con <strong class="text-dino-mint">${userConfig.myName}</strong>.`;
         
+        document.getElementById('egg-phrase').textContent = `"${eggPhraseForDate(new Date())}"`;
         rewardView.classList.remove('hidden');
         document.getElementById('btn-reset-egg').classList.remove('hidden');
         eggBadge.textContent = '¡Eclosionado! 🎉';
