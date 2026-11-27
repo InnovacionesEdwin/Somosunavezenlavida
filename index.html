@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amor Jurásico — Contigo cada día, desde el 16/10/2000</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tipografías Editoriales y Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Configuración de colores y fuentes personalizadas en Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            dino: {
+              deep: '#062118',      // Verde esmeralda profundo
+              forest: '#0D3326',    // Verde bosque oscuro
+              moss: '#164A38',      // Verde musgo
+              sage: '#88B098',      // Verde salvia
+              mint: '#34D399',      // Verde menta brillante
+              cream: '#F7F5EE',     // Crema cálido
+              sand: '#EBE6D5',      // Arena suave
+              gold: '#EAB308',      // Dorado suave
+              amber: '#F59E0B',     // Ámbar jurásico
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+            'wiggle': 'wiggle 0.4s ease-in-out',
+            'heartbeat': 'heartbeat 1.6s ease-in-out infinite',
+            'sway-left': 'swayLeft 4.5s ease-in-out infinite',
+            'sway-right': 'swayRight 4.5s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+              '50%': { opacity: 0.85, transform: 'scale(1.03)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '25%': { transform: 'rotate(-6deg)' },
+              '75%': { transform: 'rotate(6deg)' },
+            },
+            heartbeat: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '18%': { transform: 'scale(1.24)' },
+              '36%': { transform: 'scale(0.95)' },
+              '54%': { transform: 'scale(1.16)' },
+            },
+            swayLeft: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '50%': { transform: 'rotate(2.2deg)' },
+            },
+            swayRight: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '50%': { transform: 'rotate(-2.2deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y atmósferas 2026 */
+    body {
+      background-color: #062118;
+      color: #F7F5EE;
+      overflow-x: hidden;
+    }
+
+    /* Fondo orgánico con gradientes radiales sutiles */
+    .jurassic-bg {
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(52, 211, 153, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(234, 179, 8, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(136, 176, 152, 0.12) 0%, transparent 50%);
+    }
+
+    /* Glassmorphism estilo 2026 */
+    .bento-card {
+      background: rgba(13, 51, 38, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(136, 176, 152, 0.22);
+      box-shadow: 0 20px 40px -15px rgba(2, 14, 10, 0.6);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 24px 48px -12px rgba(52, 211, 153, 0.12);
+    }
+
+    .bento-card-cream {
+      background: linear-gradient(145deg, #F7F5EE 0%, #EBE6D5 100%);
+      color: #062118;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 40px -15px rgba(2, 14, 10, 0.5);
+    }
+
+    /* Partículas flotantes al rugir */
+    .rawr-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallAndSpin var(--duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes fallAndSpin {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Personalización de scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #062118;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #164A38;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #34D399;
+    }
+
+    /* Animaciones dinámicas del dibujo de dinosaurios */
+    .dino-left-group {
+      transform-origin: 75px 165px;
+    }
+    .dino-right-group {
+      transform-origin: 165px 165px;
+    }
+    .dino-heart-group {
+      transform-origin: 120px 36px;
+    }
+    @keyframes dinoBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .dino-eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dinoBlink 4.2s infinite;
+    }
+  </style>
+</head>
+<body class="jurassic-bg min-h-screen antialiased selection:bg-dino-mint selection:text-dino-deep">
+
+  <!-- Elementos decorativos de fondo (Helechos SVG sutiles) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
+    <svg class="absolute -top-12 -left-12 w-72 h-72 text-dino-mint animate-float-slow" viewBox="0 0 200 200" fill="none">
+      <path d="M20 180C50 120 110 70 180 20M60 140C40 125 35 105 45 85M85 115C65 100 60 80 70 60M115 90C95 75 90 55 100 35M80 130C105 135 125 130 140 115M105 105C130 110 150 105 165 90" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <svg class="absolute bottom-10 -right-16 w-80 h-80 text-dino-sage animate-float" viewBox="0 0 200 200" fill="none">
+      <path d="M180 180C140 120 90 70 20 30M140 140C160 125 165 105 155 85M115 115C135 100 140 80 130 60M85 90C105 75 110 55 100 35M120 130C95 135 75 130 60 115" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Barra Superior Minimalista -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-12">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-dino-moss/80 border border-dino-mint/30 flex items-center justify-center shadow-lg">
+          <!-- Icono Huella de Dino -->
+          <svg class="w-6 h-6 text-dino-mint" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 13c-2.8 0-5 2.2-5 5 0 1.7 1.3 3 3 3h4c1.7 0 3-1.3 3-3 0-2.8-2.2-5-5-5zm-5.5-2.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm5.5-2c1.2 0 2.2-1 2.2-2.2S13.2 4 12 4s-2.2 1-2.2 2.2 1 2.3 2.2 2.3zm5.5 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-dino-mint font-semibold block">Edición Eterna • Desde el 16/10/2000</span>
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-dino-cream">Amor Jurásico</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botón Rugido de Amor -->
+        <button id="btn-rawr" class="group relative inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-dino-mint to-emerald-400 text-dino-deep font-bold text-sm shadow-lg shadow-dino-mint/20 hover:shadow-dino-mint/40 active:scale-95 transition-all cursor-pointer">
+          <span>🦖 Rawr!</span>
+          <span class="hidden sm:inline text-xs font-medium opacity-80">(Te amo)</span>
+        </button>
+
+        <!-- Botón Personalizar Nombres -->
+        <button id="btn-open-settings" class="p-2.5 rounded-2xl bento-card text-dino-sage hover:text-dino-cream transition-colors cursor-pointer" title="Personalizar nombres">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- BENTO GRID PRINCIPAL (2026 Architecture) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+
+      <!-- 1. HERO & DEDICATORIA DIARIA INFINITA DESDE EL 16/10/2000 (Ocupa 8 columnas en escritorio) -->
+      <section class="lg:col-span-8 bento-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+        <!-- Etiqueta superior de fecha y cápsula -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dino-deep/80 border border-dino-mint/30 text-dino-mint text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-dino-mint animate-ping"></span>
+            <span id="display-date-label">Cargando fecha...</span>
+          </div>
+          
+          <span id="day-number-badge" class="text-xs font-mono text-dino-sage bg-dino-deep/50 px-3 py-1.5 rounded-full border border-dino-sage/20">
+            Día #1 desde el 16/10/2000
+          </span>
+        </div>
+
+        <!-- Saludo personalizado y Frase del Día -->
+        <div class="my-2">
+          <p class="text-dino-sage text-sm sm:text-base mb-2 font-medium">
+            Para <span class="js-her-name text-dino-gold font-semibold">Mi Amor</span>, en este día de nuestra historia:
+          </p>
+          <blockquote id="daily-dedication-text" class="font-serif text-2xl sm:text-3xl lg:text-4xl leading-snug text-dino-cream font-normal tracking-tight">
+            "Incluso si cayera un meteorito hoy, volvería a cruzar millones de años de evolución solo para encontrarte y volver a elegirte."
+          </blockquote>
+          
+          <!-- Acción rápida: Copiar dedicatoria -->
+          <div class="mt-4 flex items-center gap-3">
+            <button id="btn-copy-quote" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dino-deep/70 hover:bg-dino-moss border border-dino-sage/25 text-xs text-dino-sage hover:text-dino-cream transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-dino-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-quote-label">Copiar dedicatoria</span>
+            </button>
+            <span class="text-[11px] text-dino-sage/80 hidden sm:inline">• Se actualiza automáticamente cada 24h</span>
+          </div>
+        </div>
+
+        <!-- Firma y Explorador de Cápsula del Tiempo (Desde 16/10/2000 por siempre) -->
+        <div class="mt-8 pt-6 border-t border-dino-sage/20 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-dino-gold/20 border border-dino-gold/40 flex items-center justify-center text-dino-gold font-serif font-bold shrink-0">
+              ♥
+            </div>
+            <div>
+              <p class="text-xs text-dino-sage">Con todo mi corazón jurásico,</p>
+              <p class="text-sm font-semibold text-dino-cream js-my-name">Tu Dino Favorito</p>
+            </div>
+          </div>
+
+          <!-- Selector de Fecha (Cápsula del Tiempo con acceso rápido al 16/10/2000) -->
+          <div class="flex flex-wrap items-center gap-2 bg-dino-deep/70 p-2 rounded-2xl border border-dino-sage/20">
+            <label for="date-traveler" class="text-xs text-dino-sage pl-1.5 hidden sm:inline">Cápsula:</label>
+            <input 
+              type="date" 
+              id="date-traveler" 
+              min="2000-01-01" 
+              max="2150-12-31"
+              class="bg-dino-forest text-dino-cream text-xs sm:text-sm rounded-xl px-2.5 py-1.5 border border-dino-sage/30 focus:outline-none focus:border-dino-mint cursor-pointer"
+            />
+            <button id="btn-origin-date" class="text-xs bg-dino-gold/20 hover:bg-dino-gold text-dino-gold hover:text-dino-deep border border-dino-gold/40 px-2.5 py-1.5 rounded-xl font-semibold transition-colors cursor-pointer" title="Viajar al origen: 16 de octubre de 2000">
+              ✨ 16/10/2000
+            </button>
+            <button id="btn-today" class="text-xs bg-dino-moss hover:bg-dino-mint hover:text-dino-deep text-dino-cream px-3 py-1.5 rounded-xl font-medium transition-colors cursor-pointer">
+              Hoy
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TARJETA VISUAL: DINOSAURIOS ENAMORADOS + RELOJ DESDE EL 16/10/2000 (4 columnas) -->
+      <aside class="lg:col-span-4 bento-card-cream rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-dino-moss bg-dino-moss/10 px-3 py-1 rounded-full">
+            Nuestro Origen
+          </span>
+          <span class="text-xs font-semibold text-dino-forest">16/10/2000 → ∞</span>
+        </div>
+
+        <!-- Ilustración SVG Dinámica e Interactiva: Dos Brachiosaurus enamorados -->
+        <div id="dino-couple-stage" class="my-3 flex flex-col justify-center items-center cursor-pointer group select-none" title="Tócame para enviarles amor 🦕💚">
+          <svg class="w-52 h-44 drop-shadow-md transition-transform duration-300 group-hover:scale-105" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Aura suave de fondo -->
+            <circle cx="120" cy="108" r="76" fill="#34D399" fill-opacity="0.14"/>
+            <circle cx="120" cy="108" r="56" fill="#EAB308" fill-opacity="0.10"/>
+
+            <!-- Corazón latente y destellos entre los dos dinosaurios -->
+            <g class="dino-heart-group animate-heartbeat">
+              <path d="M120 49C120 49 102 37 102 26C102 19.5 107 15 113 15C116.8 15 119.2 17 120 19.2C120.8 17 123.2 15 127 15C133 15 138 19.5 138 26C138 37 120 49 120 49Z" fill="#EAB308"/>
+              <circle cx="94" cy="22" r="2.2" fill="#34D399"/>
+              <circle cx="146" cy="22" r="2.2" fill="#34D399"/>
+              <circle cx="120" cy="8" r="2" fill="#164A38"/>
+            </g>
+
+            <!-- Dino Izquierdo (Verde Esmeralda) -->
+            <g class="dino-left-group animate-sway-left">
+              <!-- Cola -->
+              <path d="M42 154C26 152 17 141 21 135C24 131 32 141 46 144Z" fill="#0D3326"/>
+              <!-- Cuerpo y cuello largo -->
+              <path d="M35 165C35 142 52 132 72 132C85 132 92 120 92 98C92 72 98 48 112 48C120 48 122 56 116 60C106 66 105 85 105 112C105 138 96 155 88 165H76V180H64V165H50V180H38V165H35Z" fill="#0D3326"/>
+              <!-- Manchas Dino Izquierdo -->
+              <circle cx="62" cy="145" r="4" fill="#34D399"/>
+              <circle cx="74" cy="142" r="3" fill="#34D399"/>
+              <circle cx="98" cy="96" r="2.5" fill="#34D399"/>
+              <!-- Mejilla sonrojada y ojo con parpadeo -->
+              <circle cx="113" cy="57" r="2.3" fill="#F59E0B" fill-opacity="0.75"/>
+              <circle class="dino-eye-blink" cx="111" cy="53" r="1.9" fill="#F7F5EE"/>
+            </g>
+
+            <!-- Dino Derecho (Verde Musgo) -->
+            <g class="dino-right-group animate-sway-right">
+              <!-- Cola -->
+              <path d="M198 154C214 152 223 141 219 135C216 131 208 141 194 144Z" fill="#164A38"/>
+              <!-- Cuerpo y cuello largo -->
+              <path d="M205 165C205 142 188 132 168 132C155 132 148 120 148 98C148 72 142 48 128 48C120 48 118 56 124 60C134 66 135 85 135 112C135 138 144 155 152 165H164V180H176V165H190V180H202V165H205Z" fill="#164A38"/>
+              <!-- Manchas Dino Derecho -->
+              <circle cx="178" cy="145" r="4" fill="#EAB308"/>
+              <circle cx="166" cy="142" r="3" fill="#EAB308"/>
+              <circle cx="142" cy="96" r="2.5" fill="#EAB308"/>
+              <!-- Mejilla sonrojada y ojo con parpadeo -->
+              <circle cx="127" cy="57" r="2.3" fill="#F59E0B" fill-opacity="0.75"/>
+              <circle class="dino-eye-blink" cx="129" cy="53" r="1.9" fill="#F7F5EE"/>
+            </g>
+
+            <!-- Suelo botánico -->
+            <path d="M20 180H220" stroke="#062118" stroke-width="4" stroke-linecap="round"/>
+            <path d="M45 180C45 172 52 168 56 174M116 180C116 173 122 170 125 175M185 180C185 172 192 168 196 174" stroke="#164A38" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[11px] font-medium text-dino-moss/80 group-hover:text-dino-deep transition-colors -mt-1">
+            Tócanos para enviar un rugido de amor ✨
+          </span>
+        </div>
+
+        <!-- Reloj en Vivo desde el 16/10/2000 hasta hoy -->
+        <div class="bg-dino-deep text-dino-cream rounded-2xl p-4 shadow-inner">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-[11px] uppercase tracking-wider text-dino-sage font-semibold">Tiempo desde el 16/10/2000</span>
+            <span class="w-2 h-2 rounded-full bg-dino-mint animate-pulse"></span>
+          </div>
+          
+          <div class="grid grid-cols-4 gap-1.5 text-center my-2">
+            <div class="bg-dino-forest/90 rounded-xl py-2 px-1 border border-dino-sage/15">
+              <span id="live-days" class="font-mono font-bold text-base sm:text-lg text-dino-mint block leading-none">--</span>
+              <span class="text-[10px] text-dino-sage uppercase mt-1 block">Días</span>
+            </div>
+            <div class="bg-dino-forest/90 rounded-xl py-2 px-1 border border-dino-sage/15">
+              <span id="live-hours" class="font-mono font-bold text-base sm:text-lg text-dino-cream block leading-none">--</span>
+              <span class="text-[10px] text-dino-sage uppercase mt-1 block">Hrs</span>
+            </div>
+            <div class="bg-dino-forest/90 rounded-xl py-2 px-1 border border-dino-sage/15">
+              <span id="live-mins" class="font-mono font-bold text-base sm:text-lg text-dino-cream block leading-none">--</span>
+              <span class="text-[10px] text-dino-sage uppercase mt-1 block">Min</span>
+            </div>
+            <div class="bg-dino-forest/90 rounded-xl py-2 px-1 border border-dino-sage/15">
+              <span id="live-secs" class="font-mono font-bold text-base sm:text-lg text-dino-gold block leading-none">--</span>
+              <span class="text-[10px] text-dino-sage uppercase mt-1 block">Seg</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-dino-sage mt-2 text-center leading-snug">
+            El universo celebra desde el <strong class="text-dino-cream">16/10/2000</strong>, y esta página te dedicará palabras bonitas cada día sin fin.
+          </p>
+        </div>
+      </aside>
+
+      <!-- 3. CARTAS DE AMOR JURÁSICAS INTERACTIVAS (7 columnas) -->
+      <section class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Archivo Fósil Emocional</span>
+            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Cartas para abrir con el corazón</h2>
+          </div>
+          <span class="text-2xl">💌</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Carta 1 -->
+          <button onclick="openLetter(0)" class="text-left p-5 rounded-2xl bg-dino-deep/70 hover:bg-dino-moss/60 border border-dino-sage/20 hover:border-dino-mint/50 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl group-hover:scale-110 transition-transform">🦕</span>
+              <span class="text-[11px] uppercase tracking-wider text-dino-mint bg-dino-mint/10 px-2.5 py-0.5 rounded-full">Abrir carta</span>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream group-hover:text-dino-mint transition-colors">
+              Ábreme cuando me extrañes
+            </h3>
+            <p class="text-xs text-dino-sage mt-1 line-clamp-2">
+              Para los momentos en que la distancia se sienta como un continente separado por la deriva continental.
+            </p>
+          </button>
+
+          <!-- Carta 2 -->
+          <button onclick="openLetter(1)" class="text-left p-5 rounded-2xl bg-dino-deep/70 hover:bg-dino-moss/60 border border-dino-sage/20 hover:border-dino-mint/50 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl group-hover:scale-110 transition-transform">🦖</span>
+              <span class="text-[11px] uppercase tracking-wider text-dino-gold bg-dino-gold/10 px-2.5 py-0.5 rounded-full">Abrir carta</span>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream group-hover:text-dino-gold transition-colors">
+              Por qué eres mi T-Rex favorito
+            </h3>
+            <p class="text-xs text-dino-sage mt-1 line-clamp-2">
+              Sobre tu fuerza, tu ternura y cómo ruges bonito cuando te emocionas o tienes hambre.
+            </p>
+          </button>
+
+          <!-- Carta 3 -->
+          <button onclick="openLetter(2)" class="text-left p-5 rounded-2xl bg-dino-deep/70 hover:bg-dino-moss/60 border border-dino-sage/20 hover:border-dino-mint/50 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl group-hover:scale-110 transition-transform">✨</span>
+              <span class="text-[11px] uppercase tracking-wider text-dino-mint bg-dino-mint/10 px-2.5 py-0.5 rounded-full">Abrir carta</span>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream group-hover:text-dino-mint transition-colors">
+              El mejor día de la prehistoria: 16/10/2000
+            </h3>
+            <p class="text-xs text-dino-sage mt-1 line-clamp-2">
+              Celebrando el día exacto en que empezó tu luz y el universo preparó nuestro encuentro.
+            </p>
+          </button>
+
+          <!-- Carta 4 -->
+          <button onclick="openLetter(3)" class="text-left p-5 rounded-2xl bg-dino-deep/70 hover:bg-dino-moss/60 border border-dino-sage/20 hover:border-dino-mint/50 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl group-hover:scale-110 transition-transform">☄️</span>
+              <span class="text-[11px] uppercase tracking-wider text-dino-gold bg-dino-gold/10 px-2.5 py-0.5 rounded-full">Abrir carta</span>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream group-hover:text-dino-gold transition-colors">
+              Promesa diaria por toda la eternidad
+            </h3>
+            <p class="text-xs text-dino-sage mt-1 line-clamp-2">
+              A prueba de meteoritos, eras de hielo y cualquier tormenta: una palabra bonita cada día sin fin.
+            </p>
+          </button>
+
+          <!-- Carta 5 -->
+          <button onclick="openLetter(4)" class="text-left p-5 rounded-2xl bg-dino-deep/70 hover:bg-dino-moss/60 border border-dino-sage/20 hover:border-dino-mint/50 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl group-hover:scale-110 transition-transform">🌿</span>
+              <span class="text-[11px] uppercase tracking-wider text-dino-mint bg-dino-mint/10 px-2.5 py-0.5 rounded-full">Abrir carta</span>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream group-hover:text-dino-mint transition-colors">
+              Cuando tengas un día pesado
+            </h3>
+            <p class="text-xs text-dino-sage mt-1 line-clamp-2">
+              Un refugio cálido para recordarte lo orgulloso que estoy de ti y que nunca cargas nada sola.
+            </p>
+          </button>
+
+          <!-- Carta 6 -->
+          <button onclick="openLetter(5)" class="text-left p-5 rounded-2xl bg-dino-deep/70 hover:bg-dino-moss/60 border border-dino-sage/20 hover:border-dino-mint/50 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl group-hover:scale-110 transition-transform">👑</span>
+              <span class="text-[11px] uppercase tracking-wider text-dino-gold bg-dino-gold/10 px-2.5 py-0.5 rounded-full">Abrir carta</span>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream group-hover:text-dino-gold transition-colors">
+              Todo lo que admiro de ti
+            </h3>
+            <p class="text-xs text-dino-sage mt-1 line-clamp-2">
+              Por qué eres la mujer más increíble de todas las eras y mi mayor orgullo cada día.
+            </p>
+          </button>
+
+          <!-- Carta 7 (Especial: Futuro y Matrimonio) -->
+          <button onclick="openLetter(6)" class="sm:col-span-2 lg:col-span-3 text-left p-5 rounded-2xl bg-gradient-to-r from-dino-moss/70 via-dino-deep/85 to-dino-moss/70 hover:from-dino-moss hover:to-dino-moss border border-dino-gold/40 hover:border-dino-gold transition-all group cursor-pointer shadow-lg">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl group-hover:scale-110 transition-transform">💍🦕</span>
+                <span class="text-[11px] uppercase tracking-widest text-dino-gold bg-dino-gold/15 border border-dino-gold/30 px-3 py-0.5 rounded-full font-bold">Carta Especial • Nuestro Futuro</span>
+              </div>
+              <span class="text-xs font-semibold text-dino-mint group-hover:translate-x-1 transition-transform">Leer promesa de vida →</span>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-dino-cream group-hover:text-dino-gold transition-colors">
+              La mujer con la que quiero casarme y compartir toda mi vida
+            </h3>
+            <p class="text-xs sm:text-sm text-dino-sage mt-1">
+              Una confesión desde lo más profundo de mi alma sobre nuestro hogar, nuestro matrimonio y cada año que sueño vivir contigo.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. MINIJUEGO INTERACTIVO: HUEVO DE DINO SORPRESA & CUPONES (5 columnas) -->
+      <section class="lg:col-span-5 bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs uppercase tracking-widest text-dino-mint font-semibold">Incubadora del Amor</span>
+            <span id="egg-taps-badge" class="text-xs bg-dino-deep px-2.5 py-1 rounded-full text-dino-sage">Toca el huevo (0/5)</span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-dino-cream">Huevo Sorpresa Jurásico</h2>
+          <p class="text-xs sm:text-sm text-dino-sage mt-1">
+            Toca el huevo varias veces para romper el cascarón y descubrir un dino bebé con un vale especial para ti.
+          </p>
+        </div>
+
+        <!-- Zona Interactiva del Huevo -->
+        <div id="egg-stage" class="my-6 flex flex-col items-center justify-center min-h-[190px] bg-dino-deep/50 rounded-2xl p-5 border border-dashed border-dino-sage/30 relative">
+          
+          <!-- Estado 1: Huevo Intacto / Agrietándose -->
+          <button id="dino-egg-btn" class="focus:outline-none cursor-pointer transition-transform active:scale-90 select-none" aria-label="Romper huevo de dinosaurio">
+            <svg id="egg-svg" class="w-32 h-36 drop-shadow-xl" viewBox="0 0 140 160" fill="none">
+              <!-- Sombra -->
+              <ellipse cx="70" cy="148" rx="40" ry="8" fill="#020E0A" fill-opacity="0.5"/>
+              <!-- Cuerpo del huevo -->
+              <path d="M70 15C42 15 22 58 22 98C22 128 43 145 70 145C97 145 118 128 118 98C118 58 98 15 70 15Z" fill="#F7F5EE"/>
+              <!-- Manchas jurásicas -->
+              <circle cx="50" cy="65" r="10" fill="#88B098" fill-opacity="0.55"/>
+              <circle cx="92" cy="85" r="13" fill="#34D399" fill-opacity="0.45"/>
+              <circle cx="55" cy="112" r="11" fill="#EAB308" fill-opacity="0.45"/>
+              <circle cx="82" cy="45" r="7" fill="#88B098" fill-opacity="0.5"/>
+              <!-- Grietas dinámicas (ocultas al inicio) -->
+              <path id="crack-1" class="hidden" d="M68 16L62 34L74 46L65 62" stroke="#062118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="crack-2" class="hidden" d="M32 82L48 76L58 90L75 84L88 96" stroke="#062118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="crack-3" class="hidden" d="M108 72L92 78L85 65" stroke="#062118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Estado 2: Dino Revelado + Cupón (Oculto inicialmente) -->
+          <div id="egg-reward-view" class="hidden text-center animate-fade-in">
+            <div id="reward-dino-icon" class="w-24 h-24 mx-auto mb-2 flex items-center justify-center"></div>
+            <span class="inline-block text-[10px] uppercase tracking-widest bg-dino-gold text-dino-deep font-bold px-2.5 py-0.5 rounded-full mb-1">
+              ¡Vale Jurásico Desbloqueado!
+            </span>
+            <h4 id="reward-title" class="font-serif text-lg font-bold text-dino-cream">Vale por una cita de película y snacks</h4>
+            <p id="reward-desc" class="text-xs text-dino-sage mt-1">Válido en cualquier era geológica. Presenta captura a <span class="js-my-name">Tu Dino Favorito</span>.</p>
+          </div>
+        </div>
+
+        <button id="btn-reset-egg" class="hidden w-full py-2.5 rounded-xl bg-dino-moss hover:bg-dino-mint hover:text-dino-deep text-dino-cream text-xs font-semibold transition-colors cursor-pointer">
+          🥚 Incubar otro huevo sorpresa
+        </button>
+      </section>
+
+      <!-- 4.5 BOTIQUÍN EMOCIONAL JURÁSICO & TERMÓMETRO DE AMOR (12 columnas) -->
+      <section class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs uppercase tracking-widest text-dino-mint font-semibold">Refugio Emocional 24/7</span>
+            <span class="text-xs text-dino-sage">Siempre a tu lado 💚</span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-dino-cream">¿Cómo se siente mi dino hoy?</h2>
+          <p class="text-xs sm:text-sm text-dino-sage mt-1">
+            Elige tu estado de ánimo y recibe una receta jurásica instantánea hecha especialmente para ti:
+          </p>
+
+          <!-- Botones de estado de ánimo -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-5">
+            <button onclick="selectMood('miss')" class="mood-btn p-3 rounded-2xl bg-dino-deep/75 hover:bg-dino-moss border border-dino-sage/20 hover:border-dino-mint text-center transition-all cursor-pointer">
+              <span class="text-2xl block mb-1">🥺</span>
+              <span class="text-xs font-semibold text-dino-cream block">Te extraño</span>
+            </button>
+            <button onclick="selectMood('tired')" class="mood-btn p-3 rounded-2xl bg-dino-deep/75 hover:bg-dino-moss border border-dino-sage/20 hover:border-dino-mint text-center transition-all cursor-pointer">
+              <span class="text-2xl block mb-1">😴</span>
+              <span class="text-xs font-semibold text-dino-cream block">Cansada</span>
+            </button>
+            <button onclick="selectMood('happy')" class="mood-btn p-3 rounded-2xl bg-dino-deep/75 hover:bg-dino-moss border border-dino-sage/20 hover:border-dino-mint text-center transition-all cursor-pointer">
+              <span class="text-2xl block mb-1">🥰</span>
+              <span class="text-xs font-semibold text-dino-cream block">Feliz</span>
+            </button>
+            <button onclick="selectMood('hungry')" class="mood-btn p-3 rounded-2xl bg-dino-deep/75 hover:bg-dino-moss border border-dino-sage/20 hover:border-dino-mint text-center transition-all cursor-pointer">
+              <span class="text-2xl block mb-1">🦖</span>
+              <span class="text-xs font-semibold text-dino-cream block">Gruñona / Hambre</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Receta Emocional Respuesta -->
+        <div id="mood-prescription-box" class="p-5 rounded-2xl bg-dino-deep/80 border border-dino-mint/30 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="mood-badge" class="text-[11px] uppercase tracking-wider font-bold text-dino-gold">Receta de Amor Activa</span>
+            <span id="mood-emoji-display" class="text-xl">🦕💚</span>
+          </div>
+          <h3 id="mood-title" class="font-serif text-lg font-bold text-dino-cream">Toca cualquiera de tus estados arriba</h3>
+          <p id="mood-message" class="text-xs sm:text-sm text-dino-sage mt-1 leading-relaxed">
+            No importa cómo haya estado tu día, aquí siempre tienes un abrazo gigante, palabras bonitas y a alguien que daría todo por verte sonreír.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4.6 FRASCO DE ÁMBAR: DESEOS Y AVENTURAS JUNTOS (5 columnas) -->
+      <section class="lg:col-span-5 bento-card-cream rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-dino-moss bg-dino-moss/10 px-3 py-1 rounded-full">
+              Ámbar de Aventuras
+            </span>
+            <span class="text-lg">琥珀 ✨</span>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-dino-deep">Nuestros Planes & Deseos</h2>
+          <p class="text-xs text-dino-forest/80 mt-1">
+            Guarda aquí citas, viajes o deseos que quieras cumplir juntos. ¡Yo me encargo de hacerlos realidad!
+          </p>
+
+          <!-- Formulario rápido para agregar deseo -->
+          <form id="wish-form" class="flex gap-2 mt-4">
+            <input type="text" id="wish-input" maxlength="65" placeholder="Ej. Ver estrellas juntos..." class="flex-1 px-3.5 py-2 rounded-xl bg-white/80 border border-dino-moss/25 text-dino-deep text-xs sm:text-sm focus:outline-none focus:border-dino-moss" required />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-dino-deep hover:bg-dino-moss text-dino-cream text-xs font-bold transition-colors cursor-pointer shrink-0">
+              + Guardar
+            </button>
+          </form>
+
+          <!-- Lista de deseos en Ámbar -->
+          <ul id="wish-list" class="mt-4 space-y-2 max-h-44 overflow-y-auto pr-1">
+            <!-- Se llena dinámicamente -->
+          </ul>
+        </div>
+
+        <!-- Medidor de Nivel de Amor Jurásico -->
+        <div class="mt-5 pt-4 border-t border-dino-deep/15">
+          <div class="flex items-center justify-between text-xs font-bold text-dino-deep mb-1.5">
+            <span>Nivel de amor por <span class="js-her-name">Mi Amor</span>:</span>
+            <span id="love-meter-label" class="text-dino-moss font-mono">100% Infinito</span>
+          </div>
+          <div class="w-full h-3 bg-dino-deep/15 rounded-full overflow-hidden p-0.5">
+            <div id="love-meter-bar" class="h-full bg-gradient-to-r from-dino-moss via-dino-mint to-dino-gold rounded-full transition-all duration-500" style="width: 100%"></div>
+          </div>
+          <button id="btn-boost-love" class="mt-2.5 w-full py-2 rounded-xl bg-dino-moss/15 hover:bg-dino-deep hover:text-dino-cream text-dino-deep text-xs font-bold transition-colors cursor-pointer">
+            ⚡ Multiplicar amor aún más (+1,000,000%)
+          </button>
+        </div>
+      </section>
+
+      <!-- 4.7 NUESTRO FUTURO JUNTOS: PROMESA DE MATRIMONIO & VOTOS JURÁSICOS (12 columnas) -->
+      <section class="lg:col-span-12 bento-card rounded-3xl p-6 sm:p-9 relative overflow-hidden border-dino-gold/30">
+        <!-- Brillo sutil dorado de fondo -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-dino-gold/10 blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <!-- Columna Izquierda: Declaración de vida y matrimonio -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-dino-gold/15 border border-dino-gold/40 text-dino-gold text-xs font-bold uppercase tracking-wider">
+              <span>💍</span>
+              <span>Nuestro Destino • Para Toda la Vida</span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-dino-cream leading-tight">
+              <span class="js-her-name text-dino-gold">Mi Amor</span>, eres la mujer con la que quiero casarme y construir mi hogar
+            </h2>
+
+            <p class="text-sm sm:text-base text-dino-sage leading-relaxed">
+              No te veo solo como mi novia de hoy; te veo como mi futura esposa, mi compañera de desayunos en domingo, mi socia en todos los sueños y la mujer con la que quiero despertar cada mañana hasta que tengamos el cabello blanco.
+            </p>
+
+            <!-- Hitos de Nuestra Historia de Vida -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+              <div class="p-3 rounded-2xl bg-dino-deep/75 border border-dino-sage/20 text-center">
+                <span class="text-xl block mb-1">✨</span>
+                <span class="text-[11px] font-bold text-dino-gold block">16/10/2000</span>
+                <span class="text-[11px] text-dino-sage">Nació mi mundo</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-dino-deep/75 border border-dino-sage/20 text-center">
+                <span class="text-xl block mb-1">💚</span>
+                <span class="text-[11px] font-bold text-dino-mint block">Hoy</span>
+                <span class="text-[11px] text-dino-sage">Te elijo sin dudar</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-dino-deep/75 border border-dino-gold/30 text-center">
+                <span class="text-xl block mb-1">💍</span>
+                <span class="text-[11px] font-bold text-dino-gold block">Nuestro "Sí"</span>
+                <span class="text-[11px] text-dino-sage">Casarnos y unirnos</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-dino-deep/75 border border-dino-sage/20 text-center">
+                <span class="text-xl block mb-1">🏡</span>
+                <span class="text-[11px] font-bold text-dino-mint block">Toda la Vida</span>
+                <span class="text-[11px] text-dino-sage">Envejecer juntos</span>
+              </div>
+            </div>
+
+            <!-- Generador de "Por qué quiero casarme contigo" -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-dino-deep/85 border border-dino-gold/30 mt-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] uppercase tracking-wider text-dino-gold font-bold">Razón # <span id="marry-reason-num">1</span> por la que quiero casarme contigo</span>
+                <button id="btn-next-marry-reason" class="text-xs px-3 py-1 rounded-xl bg-dino-gold/20 hover:bg-dino-gold text-dino-gold hover:text-dino-deep font-semibold transition-colors cursor-pointer">
+                  ✨ Descubrir otra razón
+                </button>
+              </div>
+              <p id="marry-reason-text" class="font-serif text-base sm:text-lg text-dino-cream italic">
+                "Porque contigo entendí que el hogar no es una dirección en el mapa, sino el lugar donde tú me abrazas y me miras con amor."
+              </p>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Juramentos Interactivos Sellados con Huella Jurásica -->
+          <div class="lg:col-span-5 bento-card-cream rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-dino-moss bg-dino-moss/10 px-3 py-1 rounded-full">
+                Mis Votos Para Ti
+              </span>
+              <span id="vows-sealed-badge" class="text-xs font-bold text-dino-deep">0/4 Sellados</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-dino-deep">Promesas de mi futuro contigo</h3>
+            <p class="text-xs text-dino-forest/80 mt-1 mb-4">
+              Toca cada voto para sellarlo con nuestra huella jurásica y guardar mi palabra para siempre:
+            </p>
+
+            <div id="vows-container" class="space-y-2.5">
+              <!-- Se renderiza dinámicamente -->
+            </div>
+
+            <div id="vows-complete-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-dino-deep text-dino-cream text-center animate-pulse-soft">
+              <p class="text-xs font-semibold text-dino-gold">💍 ¡Todos los votos sellados para toda la vida!</p>
+              <p class="text-[11px] text-dino-sage mt-0.5">Mi corazón ya es tu esposo en promesa, <span class="js-her-name text-dino-cream font-bold">Mi Amor</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. RAZONES INFINITAS & DICCIONARIO DINO-ROMÁNTICO (12 columnas) -->
+      <section class="lg:col-span-12 bento-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-dino-mint font-semibold">Enciclopedia de Nosotros</span>
+            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Pequeñas verdades de nuestra especie</h2>
+          </div>
+          <button id="btn-new-fact" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-dino-deep border border-dino-sage/30 hover:border-dino-mint text-xs font-medium text-dino-cream transition-colors cursor-pointer self-start sm:self-auto">
+            <span>🔄 Otro dato jurásico de amor</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-dino-deep/60 border border-dino-sage/15">
+            <div class="text-dino-gold font-mono text-xs mb-2">01 / ETIMOLOGÍA</div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream mb-1">"Rawr"</h3>
+            <p class="text-xs sm:text-sm text-dino-sage leading-relaxed">
+              En idioma dinosaurio antiguo significa <em>"Te amo más que a todas las hojas tiernas de los árboles altos"</em>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-dino-deep/60 border border-dino-sage/15">
+            <div class="text-dino-mint font-mono text-xs mb-2">02 / DESCUBRIMIENTO</div>
+            <h3 id="dino-fact-title" class="font-serif text-lg font-semibold text-dino-cream mb-1">El efecto Brachiosaurus</h3>
+            <p id="dino-fact-body" class="text-xs sm:text-sm text-dino-sage leading-relaxed">
+              Los Brachiosaurus tenían corazones gigantes para bombear sangre hasta lo más alto; aun así, el mío late más fuerte cuando te veo sonreír.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-dino-deep/60 border border-dino-sage/15">
+            <div class="text-dino-gold font-mono text-xs mb-2">03 / ORIGEN ETERNO</div>
+            <h3 class="font-serif text-lg font-semibold text-dino-cream mb-1">Desde el 16/10/2000</h3>
+            <p class="text-xs sm:text-sm text-dino-sage leading-relaxed">
+              Cuando los arqueólogos del futuro estudien nuestra historia, verán que todo cobró sentido desde el 16 de octubre de 2000 y creció cada día por siempre.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MELODÍA PARA TI: VIDEO ESPECIAL DE YOUTUBE (0:00 A 3:30) (12 columnas) -->
+      <section class="lg:col-span-12 bento-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Banda Sonora de Nuestro Amor</span>
+            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Una canción dedicada para ti, <span class="js-her-name text-dino-mint">Mi Amor</span> 🎶🦕</h2>
+            <p class="text-xs sm:text-sm text-dino-sage mt-1">
+              Dale play y escucha cada palabra desde el inicio hasta el minuto 3:30 pensando en todo lo que siento por ti.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dino-deep/80 border border-dino-mint/30 text-dino-mint text-xs font-medium self-start sm:self-auto">
+            <span>🎵</span>
+            <span>0:00 → 3:30</span>
+          </span>
+        </div>
+
+        <!-- Contenedor responsivo 16:9 estilizado -->
+        <div class="max-w-4xl mx-auto rounded-2xl overflow-hidden border-2 border-dino-sage/30 shadow-2xl bg-dino-deep relative aspect-video">
+          <iframe
+            id="yt-love-player"
+            class="w-full h-full"
+            src="https://www.youtube-nocookie.com/embed/z7fkOvFuh4I?start=0&end=210&rel=0&playsinline=1"
+            title="Canción dedicada para ti"
+            referrerpolicy="strict-origin-when-cross-origin"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Enlace de respaldo por si el entorno bloquea iframes embebidos -->
+        <div class="max-w-4xl mx-auto mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-dino-sage">
+          <span>💡 Si ves algún bloqueo del reproductor en la vista previa, ábrela directamente desde el inicio (0s):</span>
+          <a
+            href="https://www.youtube.com/watch?v=z7fkOvFuh4I&t=0s"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-dino-moss hover:bg-dino-mint hover:text-dino-deep text-dino-cream font-semibold transition-colors">
+            <span>▶ Ver en YouTube (desde 0:00)</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-dino-sage/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dino-sage">
+      <p>Hecho con amor eterno para <span class="js-her-name text-dino-cream font-medium">Mi Amor</span> • Contigo cada día, desde el 16/10/2000 por siempre</p>
+      <button onclick="document.getElementById('modal-settings').classList.remove('hidden')" class="underline hover:text-dino-mint transition-colors cursor-pointer">
+        Personalizar nuestros nombres
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- MODAL 1: LECTOR DE CARTAS DE AMOR -->
+  <div id="modal-letter" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bento-card-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeLetterModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-dino-deep/10 hover:bg-dino-deep hover:text-dino-cream text-dino-deep flex items-center justify-center transition-colors cursor-pointer" aria-label="Cerrar carta">
+        ✕
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <span id="letter-modal-emoji" class="text-3xl">💌</span>
+        <div>
+          <span id="letter-modal-tag" class="text-[11px] font-bold uppercase tracking-wider text-dino-moss block">Carta Jurásica</span>
+          <h3 id="letter-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-dino-deep leading-tight">Título de la carta</h3>
+        </div>
+      </div>
+      <div id="letter-modal-content" class="space-y-3 text-sm sm:text-base text-dino-forest leading-relaxed my-5 max-h-[60vh] overflow-y-auto pr-1">
+        <!-- Párrafos dinámicos -->
+      </div>
+      <div class="pt-4 border-t border-dino-deep/15 flex items-center justify-between">
+        <span class="text-xs font-medium text-dino-moss">Con amor, <strong class="js-my-name text-dino-deep">Tu Dino Favorito</strong></span>
+        <button onclick="closeLetterModal(); triggerRawrShower(14);" class="px-4 py-2 rounded-xl bg-dino-deep text-dino-cream hover:bg-dino-moss text-xs font-semibold transition-colors cursor-pointer">
+          Guardar en mi corazón 💚
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PERSONALIZAR NOMBRES -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bento-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="document.getElementById('modal-settings').classList.add('hidden')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-dino-deep/80 hover:bg-dino-mint hover:text-dino-deep text-dino-sage flex items-center justify-center transition-colors cursor-pointer" aria-label="Cerrar configuración">
+        ✕
+      </button>
+      <span class="text-xs uppercase tracking-widest text-dino-mint font-semibold">Personalización</span>
+      <h3 class="font-serif text-2xl font-bold text-dino-cream mt-1 mb-2">Nuestros Nombres</h3>
+      <p class="text-xs text-dino-sage mb-5">Personaliza cómo aparecen sus nombres en las dedicatorias diarias, las cartas y los vales jurásicos.</p>
+      <form id="settings-form" class="space-y-4">
+        <div>
+          <label for="input-her-name" class="block text-xs font-medium text-dino-sage mb-1.5">Nombre o apodo de ella</label>
+          <input type="text" id="input-her-name" required maxlength="32" placeholder="Ej. Mi Amor, Princesa..." class="w-full px-4 py-2.5 rounded-xl bg-dino-deep border border-dino-sage/30 text-dino-cream text-sm focus:outline-none focus:border-dino-mint" />
+        </div>
+        <div>
+          <label for="input-my-name" class="block text-xs font-medium text-dino-sage mb-1.5">Tu nombre o apodo</label>
+          <input type="text" id="input-my-name" required maxlength="32" placeholder="Ej. Tu Dino Favorito..." class="w-full px-4 py-2.5 rounded-xl bg-dino-deep border border-dino-sage/30 text-dino-cream text-sm focus:outline-none focus:border-dino-mint" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-dino-mint to-emerald-400 text-dino-deep font-bold text-sm shadow-lg hover:opacity-95 transition-opacity cursor-pointer">
+          Guardar cambios 🦕
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LÓGICA JAVASCRIPT DINÁMICA Y DETERMINISTA -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN DE NOMBRES DE PAREJA (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'amor_jurasico_names_v1';
+    let userConfig = {
+      herName: 'Mi Amor',
+      myName: 'Tu Dino Favorito'
+    };
+
+    function loadUserNames() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.herName && parsed.myName) {
+            userConfig = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage:', e);
+      }
+      applyUserNamesToUI();
+    }
+
+    function applyUserNamesToUI() {
+      document.querySelectorAll('.js-her-name').forEach(el => {
+        el.textContent = userConfig.herName;
+      });
+      document.querySelectorAll('.js-my-name').forEach(el => {
+        el.textContent = userConfig.myName;
+      });
+      const inputHer = document.getElementById('input-her-name');
+      const inputMy = document.getElementById('input-my-name');
+      if (inputHer) inputHer.value = userConfig.herName;
+      if (inputMy) inputMy.value = userConfig.myName;
+    }
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('modal-settings').classList.remove('hidden');
+    });
+
+    document.getElementById('settings-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const herVal = document.getElementById('input-her-name').value.trim();
+      const myVal = document.getElementById('input-my-name').value.trim();
+      if (herVal && myVal) {
+        userConfig = { herName: herVal, myName: myVal };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(userConfig));
+        } catch (err) {
+          console.warn('No se pudo guardar en localStorage:', err);
+        }
+        applyUserNamesToUI();
+        renderDailyMessage(currentSelectedDate);
+        document.getElementById('modal-settings').classList.add('hidden');
+        triggerRawrShower(15);
+      }
+    });
+
+    // =========================================================================
+    // 2. MOTOR DETERMINISTA DE DEDICATORIAS DIARIAS INFINITAS (DESDE 16/10/2000)
+    // =========================================================================
+    // Combinatoria de 32 x 31 x 32 = 31,744+ frases únicas que se actualizan cada día sin fin.
+    const openings = [
+      "Hoy, como cada amanecer desde que llegaste a mi mundo,",
+      "Si pudiera viajar 65 millones de años atrás,",
+      "Ni todos los meteoritos del universo podrían apagar",
+      "En este exacto día de nuestra historia,",
+      "Desde aquel mágico 16 de octubre de 2000 hasta este preciso instante,",
+      "De todas las criaturas maravillosas que han habitado la Tierra,",
+      "Cuando miro tus ojos siento una paz más antigua y profunda",
+      "No importa si hoy hace sol, llueve o cae una lluvia de estrellas,",
+      "Cada latido de mi corazón tiene grabado tu nombre como un fósil eterno:",
+      "Si fuera un Brachiosaurus, estiraría mi cuello hasta las nubes",
+      "En mi calendario jurásico del corazón,",
+      "A veces me detengo a pensar en la suerte infinita que tengo",
+      "Mucho antes de que existieran los continentes tal como los conocemos,",
+      "Hoy quiero recordarte con un rugido suave al oído",
+      "Pase lo que pase hoy, quiero que tengas la certeza",
+      "Eres el hallazgo más hermoso de toda mi vida,",
+      "Desde la era del Cretácico hasta este preciso segundo,",
+      "Si el amor tuviera su propia era geológica,",
+      "Hoy desperté agradeciendo al universo por aquel 16/10/2000 y",
+      "Incluso cuando tengamos el cabello plateado dentro de muchas décadas,",
+      "Eres mi refugio favorito en medio de cualquier selva,",
+      "No necesito un mapa del tiempo para saber",
+      "Cada día que comparto contigo se convierte automáticamente",
+      "Con la fuerza de un T-Rex y la ternura de un diplodocus bebé,",
+      "Si me dieran a elegir mil vidas distintas,",
+      "Tu sonrisa tiene el poder de iluminar",
+      "Hoy celebro el simple y mágico milagro",
+      "En cada paso que damos juntos sobre este planeta,",
+      "Quiero que sepas que en los días buenos y en los días grises,",
+      "Más allá de las eras, los siglos y las estaciones,",
+      "Cuando digo 'Rawr' en silencio, lo que realmente grita mi alma es",
+      "Hoy vuelvo a confirmar que mi lugar favorito en el mundo"
+    ];
+
+    const middles = [
+      "mi único deseo es verte sonreír y cuidar cada pedacito de tu corazón",
+      "volvería a cruzar océanos enteros solo para tomar tu mano una vez más",
+      "la certeza de que eres lo más bonito que me ha pasado en esta vida",
+      "mi amor por ti crece más alto que los árboles más antiguos del bosque",
+      "eres la única especie que quiero admirar, proteger y amar para siempre",
+      "que los bosques más verdes de la prehistoria",
+      "mi corazón siempre encuentra su hogar cuando estás cerca de mí",
+      "eres mi mayor tesoro, más valioso que el ámbar más puro",
+      "solo para bajarte las estrellas más brillantes y ponerlas a tus pies",
+      "hoy es otro día perfecto para enamorarme de ti un poquito más",
+      "de caminar a tu lado y construir recuerdos que durarán décadas",
+      "mi alma ya estaba destinada a encontrarse con la tuya",
+      "que eres mi persona favorita en este y en cualquier otro planeta",
+      "de que jamás caminarás sola mientras yo siga respirando",
+      "un tesoro que pienso cuidar con todo lo que soy",
+      "no ha existido nada tan mágico como la forma en que iluminas mis días",
+      "llevaría tu nombre porque todo en mí florece gracias a ti",
+      "por haber cruzado nuestros caminos en el momento exacto",
+      "seguiré mirándote con la misma admiración del primer día",
+      "el lugar donde mis miedos desaparecen y todo tiene sentido",
+      "que mi futuro solo tiene color si tú estás en él",
+      "en mi recuerdo favorito de toda la existencia",
+      "hoy te abrazo con el alma entera y te digo cuánto te adoro",
+      "en todas ellas te buscaría hasta encontrarte",
+      "hasta los rincones más profundos de mi corazón",
+      "de poder llamarte mía y compartir la vida contigo",
+      "vamos dejando huellas imborrables de cariño y complicidad",
+      "siempre seré tu equipo, tu abrigo y tu mayor admirador",
+      "eres la melodía más dulce que ha escuchado el universo",
+      "que te amo con una intensidad que desafía el tiempo",
+      "es exactamente donde tú estés sonriendo"
+    ];
+
+    const endings = [
+      "hoy, mañana y por toda la eternidad.",
+      "porque contigo cada día es una aventura jurásica inolvidable.",
+      "te amo más de lo que las palabras humanas pueden explicar. ¡Rawr!",
+      "gracias por ser mi compañera de vida y mi alegría diaria.",
+      "prometo cuidarte y hacerte feliz en cada etapa de nuestras vidas.",
+      "eres mi presente más hermoso y mi futuro más deseado.",
+      "nada en este mundo se compara con la magia de tenerte.",
+      "mi corazón es tuyo hoy y cada día que nazca el sol.",
+      "te adoro con toda la fuerza de mi ser, mi amor.",
+      "siempre serás mi dino favorita en toda la galaxia.",
+      "gracias por existir desde el 16/10/2000 y hacerme tan afortunado.",
+      "juntos somos invencibles frente a cualquier era.",
+      "te mando un abrazo gigante de cuello largo hasta donde estés.",
+      "mi amor por ti es eterno, invencible e infinito.",
+      "eres el sueño del que nunca quiero despertar.",
+      "que tengas un día tan radiante y hermoso como tu corazón.",
+      "contigo hasta que seamos dos viejitos adorables contando nuestras aventuras.",
+      "eres mi sol, mi luna y mi bosque encantado.",
+      "cada segundo a tu lado vale millones de años.",
+      "te amo hoy más que ayer, pero menos que mañana.",
+      "siempre estaré aquí para ti, pase lo que pase.",
+      "eres la razón por la que creo en el amor verdadero.",
+      "mi mundo entero gira alrededor de tu felicidad.",
+      "gracias por dejarme ser parte de tu historia.",
+      "eres pura magia, ternura y luz en mi vida.",
+      "no hay distancia ni tiempo que pueda debilitar lo nuestro.",
+      "te quiero en todas mis versiones y en todos mis años.",
+      "eres mi mejor regalo de la vida.",
+      "un beso enorme en la frente para recordarte cuánto vales.",
+      "nuestra historia apenas está escribiendo sus mejores capítulos.",
+      "eres mi hogar eterno.",
+      "¡Rawr! (Que significa que me tienes completamente enamorado)."
+    ];
+
+    // Fecha origen especial: 16 de octubre de 2000
+    const ORIGIN_DATE = new Date(2000, 9, 16, 0, 0, 0); // Mes 9 = Octubre (0-indexed)
+
+    // Función hash determinista (Mulberry32 / PRNG basado en fecha YYYY-MM-DD)
+    function getSeedFromDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+      // Número entero único por día
+      return y * 10000 + m * 100 + d;
+    }
+
+    function seededRandom(seed) {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    function generateDedicationForDate(dateObj) {
+      // Dedicatoria conmemorativa especial si se selecciona exactamente el 16/10/2000
+      if (dateObj.getFullYear() === 2000 && dateObj.getMonth() === 9 && dateObj.getDate() === 16) {
+        return `"El 16 de octubre de 2000 el universo entero celebró el mejor acontecimiento de todas las eras: el comienzo de tu historia. Desde ese día, el mundo se volvió un lugar infinitamente más bonito para mí, ${userConfig.herName}. ¡Rawr!"`;
+      }
+
+      const seed = getSeedFromDate(dateObj);
+      const r1 = seededRandom(seed);
+      const r2 = seededRandom(seed + 1337);
+      const r3 = seededRandom(seed + 7919);
+
+      const p1 = openings[Math.floor(r1 * openings.length)];
+      const p2 = middles[Math.floor(r2 * middles.length)];
+      const p3 = endings[Math.floor(r3 * endings.length)];
+
+      return `"${p1} ${p2}, ${p3}"`;
+    }
+
+    // Formateo de fecha en español y cálculo de días desde el 16/10/2000
+    let currentSelectedDate = new Date();
+
+    function formatDateSpanish(dateObj) {
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const str = dateObj.toLocaleDateString('es-ES', options);
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function toInputDateString(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderDailyMessage(dateObj) {
+      currentSelectedDate = dateObj;
+
+      // Actualizar texto de dedicatoria
+      const quoteEl = document.getElementById('daily-dedication-text');
+      quoteEl.style.opacity = '0';
+      setTimeout(() => {
+        quoteEl.textContent = generateDedicationForDate(dateObj);
+        quoteEl.style.transition = 'opacity 0.4s ease';
+        quoteEl.style.opacity = '1';
+      }, 120);
+
+      // Etiqueta de fecha
+      const inputStr = toInputDateString(dateObj);
+      const isToday = inputStr === toInputDateString(new Date());
+      const isOrigin = inputStr === '2000-10-16';
+      
+      let prefix = 'Cápsula del Tiempo • ';
+      if (isToday) prefix = 'Hoy • ';
+      if (isOrigin) prefix = '✨ Origen • ';
+
+      document.getElementById('display-date-label').textContent = prefix + formatDateSpanish(dateObj);
+
+      // Input date
+      document.getElementById('date-traveler').value = inputStr;
+
+      // Cálculo de días desde el 16/10/2000
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const cleanSelected = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const diffDays = Math.floor((cleanSelected - ORIGIN_DATE) / msPerDay);
+
+      if (diffDays >= 0) {
+        const dayNum = diffDays + 1;
+        document.getElementById('day-number-badge').textContent = `Día #${dayNum.toLocaleString('es-ES')} desde el 16/10/2000`;
+      } else {
+        document.getElementById('day-number-badge').textContent = `${Math.abs(diffDays).toLocaleString('es-ES')} días antes del 16/10/2000`;
+      }
+    }
+
+    // Reloj en vivo desde el 16/10/2000 hasta el segundo actual
+    function updateLiveOriginClock() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - ORIGIN_DATE);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      document.getElementById('live-days').textContent = days.toLocaleString('es-ES');
+      document.getElementById('live-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('live-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('live-secs').textContent = String(secs).padStart(2, '0');
+
+      // Detectar cambio de medianoche automático para refrescar la dedicatoria del día
+      if (hours === 0 && mins === 0 && secs === 0) {
+        renderDailyMessage(new Date());
+      }
+    }
+
+    document.getElementById('date-traveler').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const [y, m, d] = e.target.value.split('-').map(Number);
+      const chosen = new Date(y, m - 1, d);
+      renderDailyMessage(chosen);
+    });
+
+    document.getElementById('btn-origin-date').addEventListener('click', () => {
+      renderDailyMessage(new Date(2000, 9, 16));
+      triggerRawrShower(16);
+    });
+
+    document.getElementById('btn-today').addEventListener('click', () => {
+      renderDailyMessage(new Date());
+    });
+
+    // Botón copiar dedicatoria (usando execCommand compatible con iframes)
+    document.getElementById('btn-copy-quote').addEventListener('click', () => {
+      const quoteText = document.getElementById('daily-dedication-text').textContent;
+      const fullMessage = `Para ${userConfig.herName} 🦕💚\n${quoteText}\n— ${userConfig.myName}`;
+      
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = fullMessage;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.opacity = '0';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-quote-label');
+        label.textContent = '¡Copiada al portapapeles! 💚';
+        setTimeout(() => {
+          label.textContent = 'Copiar dedicatoria';
+        }, 2200);
+      } catch (err) {
+        console.warn('No se pudo copiar:', err);
+      }
+      document.body.removeChild(tempTextArea);
+    });
+
+    // =========================================================================
+    // 3. CARTAS DE AMOR JURÁSICAS INTERACTIVAS
+    // =========================================================================
+    const lettersData = [
+      {
+        emoji: '🦕',
+        tag: 'Para cuando me extrañes',
+        title: 'Aunque estemos lejos, somos el mismo bosque',
+        paragraphs: [
+          'Hola {HER}, si abriste esta carta es porque hoy me estás extrañando un poquito más de lo normal. Quiero que cierres los ojos un segundo e imagines que estiro mi cuello de Brachiosaurus por encima de todas las calles, edificios y kilómetros que nos separan ahora mismo, solo para darte un beso en la frente.',
+          'Incluso cuando los continentes de la Tierra se separaron hace millones de años, la naturaleza siempre encontró la forma de unir lo que pertenecía al mismo lugar. Así somos tú y yo.',
+          'Respira hondo, sonríe y recuerda que estoy pensando en ti, contando los minutos para volver a abrazarte fuerte.'
+        ]
+      },
+      {
+        emoji: '🦖',
+        tag: 'Confesión Jurásica',
+        title: 'Por qué eres mi T-Rex favorito',
+        paragraphs: [
+          'Muchos creen que el T-Rex solo es famoso por ser imponente, pero no saben que tenía un corazón enorme. Tú tienes esa combinación perfecta que me vuelve loco: eres fuerte, valiente y brillante cuando enfrentas el mundo, pero conmigo tienes la ternura más dulce del universo.',
+          'Me encanta cómo te brillan los ojos cuando te emocionas, tus pequeños rugidos cuando tienes hambre o sueño, y esa risa tuya que me reinicia el alma entera.',
+          'No cambiaría ni una sola escama de tu personalidad, {HER}. Eres perfecta tal como eres.'
+        ]
+      },
+      {
+        emoji: '✨',
+        tag: 'Origen del Universo • 16/10/2000',
+        title: 'El mejor día de la prehistoria: 16/10/2000',
+        paragraphs: [
+          'De todos los millones de años que han pasado desde la era de los dinosaurios, ninguna fecha se compara con el 16 de octubre de 2000. Ese día el universo dio su mejor paso para que existieras y para que nuestros caminos pudieran cruzarse.',
+          'Cada día que pasa desde aquel 16/10/2000 es una prueba de lo afortunado que soy de tenerte en mi vida, de ver tu sonrisa y de celebrar quién eres.',
+          'Gracias por existir, {HER}, y por hacer que cada amanecer valga la pena.'
+        ]
+      },
+      {
+        emoji: '☄️',
+        tag: 'Juramento Eterno',
+        title: 'Promesa diaria por toda la eternidad',
+        paragraphs: [
+          'Los dinosaurios no tuvieron oportunidad contra aquel meteorito, pero lo nuestro está hecho de un material mucho más resistente: elección diaria, paciencia, respeto y un amor inmenso.',
+          'Te prometo que en los días soleados celebraré cada uno de tus triunfos, y en las eras de hielo seré tu refugio más cálido. Esta página web se actualizará con una frase bonita para ti cada día sin fin, igual que mi cariño por ti.',
+          'Te amo infinito, {HER}, hoy y por siempre.'
+        ]
+      },
+      {
+        emoji: '🌿',
+        tag: 'Refugio Seguro',
+        title: 'Cuando tengas un día pesado',
+        paragraphs: [
+          'Mi amor, si hoy sentiste que el mundo pesaba demasiado o que algo te agotó, detente un momento y lee esto con calma: no tienes que poder con todo tú sola.',
+          'Estoy profundamente orgulloso de lo mucho que te esfuerzas, de tu corazón noble y de cómo sigues adelante incluso en los días grises. Cuando quieras descansar, aquí tienes mi pecho como almohada, mis brazos como escudo y toda mi paciencia para escucharte.',
+          'Respira profundo, {HER}. Mañana será un día más bonito y yo estaré ahí tomándote de la mano.'
+        ]
+      },
+      {
+        emoji: '👑',
+        tag: 'Declaración de Admiración',
+        title: 'Todo lo que admiro de ti',
+        paragraphs: [
+          'A veces me quedo mirándote en silencio y pienso en la inmensa suerte que tengo de compartir mi vida contigo. Admiro tu forma de amar, tu inteligencia, tu dulzura y esa luz única que hace que cualquier lugar se sienta como hogar cuando tú llegas.',
+          'Estar a tu lado me inspira a ser mejor hombre cada día, a cuidarte con detalles, respeto y lealtad absoluta.',
+          'Gracias por elegirme y por dejarme amarte, {HER}. Eres el regalo más grande de toda mi vida.'
+        ]
+      },
+      {
+        emoji: '💍',
+        tag: 'Mi Sueño Más Grande • Matrimonio y Vida Juntos',
+        title: 'La mujer con la que quiero casarme y compartir mi vida',
+        paragraphs: [
+          'Mi amor, quiero decirte algo sin rodeos y con el corazón completamente abierto: tú eres la mujer con la que quiero casarme, formar un hogar y compartir absolutamente todos los días de mi vida.',
+          'Cuando pienso en mi futuro, en despertarme dentro de diez, treinta o cincuenta años, la única imagen que me llena de paz y felicidad es verte a mi lado, tomando café juntos, riéndonos de nuestras locuras y cuidándonos en cada etapa.',
+          'No quiero un amor pasajero; quiero construir una familia, una historia eterna y envejecer tomado de tu mano. Eres el amor de mi vida, {HER}, y mi mayor sueño es llamarte mi esposa.'
+        ]
+      }
+    ];
+
+    function openLetter(index) {
+      const letter = lettersData[index];
+      document.getElementById('letter-modal-emoji').textContent = letter.emoji;
+      document.getElementById('letter-modal-tag').textContent = letter.tag;
+      document.getElementById('letter-modal-title').textContent = letter.title;
+      
+      const container = document.getElementById('letter-modal-content');
+      container.innerHTML = '';
+      letter.paragraphs.forEach(p => {
+        const pEl = document.createElement('p');
+        pEl.textContent = p.replace(/\{HER\}/g, userConfig.herName).replace(/\{MY\}/g, userConfig.myName);
+        container.appendChild(pEl);
+      });
+
+      document.getElementById('modal-letter').classList.remove('hidden');
+    }
+
+    function closeLetterModal() {
+      document.getElementById('modal-letter').classList.add('hidden');
+    }
+
+    // Cerrar modales al hacer clic fuera
+    document.getElementById('modal-letter').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-letter') closeLetterModal();
+    });
+    document.getElementById('modal-settings').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-settings') e.target.classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 4. MINIJUEGO: HUEVO DE DINO SORPRESA & VALES CANJEABLES
+    // =========================================================================
+    let eggTaps = 0;
+    const MAX_TAPS = 5;
+
+    const dinoRewards = [
+      {
+        title: 'Vale por una Cena Romántica y Postre',
+        desc: 'Tú eliges el lugar o lo que cocinemos juntos. Sin excusas.',
+        svg: `<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="50" fill="#34D399" fill-opacity="0.15"/>
+                <path d="M35 85C35 65 50 55 65 55C72 55 76 45 76 32C76 22 82 16 90 16C96 16 98 22 93 25C86 29 86 42 86 58C86 74 78 85 72 85H64V96H55V85H45V96H37V85H35Z" fill="#34D399"/>
+                <circle cx="88" cy="21" r="2" fill="#062118"/>
+                <path d="M55 35C52 30 46 30 44 35C42 40 55 48 55 48C55 48 68 40 66 35C64 30 58 30 55 35Z" fill="#EAB308"/>
+              </svg>`
+      },
+      {
+        title: 'Vale por 100 Abrazos de Cuello Largo',
+        desc: 'Canjeable en cualquier momento del día cuando necesites recargar energía.',
+        svg: `<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="50" fill="#EAB308" fill-opacity="0.15"/>
+                <path d="M25 82C25 60 45 48 68 48C85 48 95 60 95 82H82V94H72V82H48V94H38V82H25Z" fill="#88B098"/>
+                <path d="M40 48L45 36L52 46M55 45L62 33L68 45M72 47L79 36L84 49" fill="#EAB308"/>
+                <circle cx="84" cy="62" r="2.5" fill="#062118"/>
+              </svg>`
+      },
+      {
+        title: 'Vale por Tarde de Películas y Masajes',
+        desc: 'Tú tienes el control remoto absoluto y mimos ilimitados.',
+        svg: `<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="50" fill="#34D399" fill-opacity="0.15"/>
+                <path d="M30 84C30 62 48 52 72 52C88 52 96 64 96 78H84V92H74V82H50V92H40V84H30Z" fill="#34D399"/>
+                <path d="M88 54L104 46L92 62Z" fill="#F7F5EE"/>
+                <path d="M82 52L94 38L88 56Z" fill="#F7F5EE"/>
+                <circle cx="85" cy="64" r="2.5" fill="#062118"/>
+              </svg>`
+      },
+      {
+        title: 'Vale por un Antojo Dulce Sorpresa',
+        desc: 'Tu postre, helado o snack favorito llevado directamente hasta tus manos.',
+        svg: `<svg class="w-24 h-24" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="50" fill="#EAB308" fill-opacity="0.15"/>
+                <path d="M40 85C40 62 52 40 68 40C82 40 88 52 84 64H74V72H82C82 80 76 85 68 85H62V95H52V85H40Z" fill="#EAB308"/>
+                <circle cx="74" cy="48" r="2.5" fill="#062118"/>
+              </svg>`
+      }
+    ];
+
+    const eggBtn = document.getElementById('dino-egg-btn');
+    const eggSvg = document.getElementById('egg-svg');
+    const eggBadge = document.getElementById('egg-taps-badge');
+
+    eggBtn.addEventListener('click', () => {
+      if (eggTaps >= MAX_TAPS) return;
+      eggTaps++;
+
+      // Animación de sacudida
+      eggSvg.classList.remove('animate-wiggle');
+      void eggSvg.offsetWidth; // Reflow para reiniciar animación
+      eggSvg.classList.add('animate-wiggle');
+
+      eggBadge.textContent = `Toca el huevo (${eggTaps}/${MAX_TAPS})`;
+
+      // Mostrar grietas progresivas
+      if (eggTaps === 2) document.getElementById('crack-1').classList.remove('hidden');
+      if (eggTaps === 3) document.getElementById('crack-2').classList.remove('hidden');
+      if (eggTaps === 4) document.getElementById('crack-3').classList.remove('hidden');
+
+      // Eclosión en el toque 5
+      if (eggTaps === MAX_TAPS) {
+        const reward = dinoRewards[Math.floor(Math.random() * dinoRewards.length)];
+        eggBtn.classList.add('hidden');
+        
+        const rewardView = document.getElementById('egg-reward-view');
+        document.getElementById('reward-dino-icon').innerHTML = reward.svg;
+        document.getElementById('reward-title').textContent = reward.title;
+        document.getElementById('reward-desc').innerHTML = `${reward.desc} Válido con <strong class="text-dino-mint">${userConfig.myName}</strong>.`;
+        
+        rewardView.classList.remove('hidden');
+        document.getElementById('btn-reset-egg').classList.remove('hidden');
+        eggBadge.textContent = '¡Eclosionado! 🎉';
+        triggerRawrShower(18);
+      }
+    });
+
+    document.getElementById('btn-reset-egg').addEventListener('click', () => {
+      eggTaps = 0;
+      eggBadge.textContent = `Toca el huevo (0/${MAX_TAPS})`;
+      document.getElementById('crack-1').classList.add('hidden');
+      document.getElementById('crack-2').classList.add('hidden');
+      document.getElementById('crack-3').classList.add('hidden');
+      document.getElementById('egg-reward-view').classList.add('hidden');
+      document.getElementById('btn-reset-egg').classList.add('hidden');
+      eggBtn.classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // 5. DATOS CURIOSOS DINO-ROMÁNTICOS ROTATIVOS
+    // =========================================================================
+    const dinoFacts = [
+      {
+        title: 'El efecto Brachiosaurus',
+        body: 'Los Brachiosaurus tenían corazones gigantes para bombear sangre hasta lo más alto; aun así, el mío late más fuerte cuando te veo sonreír.'
+      },
+      {
+        title: 'Constancia de Stegosaurus',
+        body: 'Las placas en su lomo regulaban su temperatura; tú regulas mi mundo entero y lo llenas de calma con solo tomarme la mano.'
+      },
+      {
+        title: 'Lealtad de Triceratops',
+        body: 'Usaban sus tres cuernos para proteger a su manada de cualquier peligro. Yo siempre seré tu escudo y tu lugar seguro.'
+      },
+      {
+        title: 'Huellas en el Tiempo',
+        body: 'Las huellas fosilizadas sobreviven millones de años porque se marcaron con fuerza; exactamente así marcaste mi corazón.'
+      }
+    ];
+    let currentFactIdx = 0;
+
+    document.getElementById('btn-new-fact').addEventListener('click', () => {
+      currentFactIdx = (currentFactIdx + 1) % dinoFacts.length;
+      document.getElementById('dino-fact-title').textContent = dinoFacts[currentFactIdx].title;
+      document.getElementById('dino-fact-body').textContent = dinoFacts[currentFactIdx].body;
+    });
+
+    // =========================================================================
+    // 6. BOTÓN "RAWR!" (LLUVIA DE HOJAS, CORAZONES Y DINOS)
+    // =========================================================================
+    const particleIcons = ['🦕', '🦖', '💚', '🌿', '✨', '💛', '🍃'];
+
+    function triggerRawrShower(count = 22) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'rawr-particle text-xl sm:text-2xl select-none';
+        el.textContent = particleIcons[Math.floor(Math.random() * particleIcons.length)];
+        el.style.left = `${Math.random() * 96}vw`;
+        el.style.setProperty('--duration', `${2.4 + Math.random() * 2}s`);
+        el.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 5000);
+      }
+    }
+
+    document.getElementById('btn-rawr').addEventListener('click', () => {
+      triggerRawrShower(26);
+    });
+
+    const dinoCoupleStage = document.getElementById('dino-couple-stage');
+    if (dinoCoupleStage) {
+      dinoCoupleStage.addEventListener('click', () => {
+        triggerRawrShower(18);
+      });
+    }
+
+    // =========================================================================
+    // 6.5 BOTIQUÍN EMOCIONAL JURÁSICO, ÁMBAR DE DESEOS Y MEDIDOR DE AMOR
+    // =========================================================================
+    const moodPrescriptions = {
+      miss: {
+        emoji: '🦕💚',
+        badge: 'Dosis de Cercanía Inmediata',
+        title: 'Abrazos virtuales de cuello largo enviados',
+        msg: 'Cierra los ojos 5 segundos e imagina que te rodeo con mis brazos y te doy un beso lento en la frente. Estoy pensando en ti ahora mismo y contando las horas para verte.'
+      },
+      tired: {
+        emoji: '🌿💤',
+        badge: 'Modo Nido Calientito Activado',
+        title: 'Permiso oficial para descansar y dejarte consentir',
+        msg: 'Hoy ya hiciste suficiente, mi vida. Respira hondo, suelta los hombros y recuerda que estoy muy orgulloso de ti. Te debo un masaje relajante y tu comida favorita.'
+      },
+      happy: {
+        emoji: '✨🦖',
+        badge: 'Celebración Jurásica Nivel Máximo',
+        title: '¡Tu sonrisa es mi paisaje favorito del universo!',
+        msg: 'Verte feliz es literalmente mi mayor logro en la vida. Que esa alegría te dure todo el día y se multiplique por mil. ¡Vamos a celebrar!'
+      },
+      hungry: {
+        emoji: '🦖🍕',
+        badge: 'Alerta de T-Rex con Antojo',
+        title: 'Protocolo de emergencia: alimentar a mi dino favorita',
+        msg: '¡No muerdas! Tienes autorización oficial para pedir o elegir lo que más se te antoje hoy. Tu dino personal se encarga de consentirte.'
+      }
+    };
+
+    function selectMood(moodKey) {
+      const data = moodPrescriptions[moodKey];
+      if (!data) return;
+      document.getElementById('mood-emoji-display').textContent = data.emoji;
+      document.getElementById('mood-badge').textContent = data.badge;
+      document.getElementById('mood-title').textContent = data.title;
+      document.getElementById('mood-message').textContent = data.msg.replace(/\{HER\}/g, userConfig.herName);
+      triggerRawrShower(12);
+    }
+
+    // Ámbar de Deseos (persistente en localStorage)
+    const WISHES_KEY = 'amor_jurasico_wishes_v1';
+    let wishesList = [
+      { text: 'Una noche de películas, cobijas y snacks infinitos', done: false },
+      { text: 'Ver un atardecer hermoso abrazados en silencio', done: false },
+      { text: 'Nuestra próxima escapada juntos fuera de la rutina', done: false }
+    ];
+
+    function loadWishes() {
+      try {
+        const saved = localStorage.getItem(WISHES_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            wishesList = parsed;
+          }
+        }
+      } catch (e) {}
+      renderWishes();
+    }
+
+    function saveWishes() {
+      try {
+        localStorage.setItem(WISHES_KEY, JSON.stringify(wishesList));
+      } catch (e) {}
+    }
+
+    function renderWishes() {
+      const ul = document.getElementById('wish-list');
+      if (!ul) return;
+      ul.innerHTML = '';
+      wishesList.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/70 border border-dino-moss/15 text-xs text-dino-deep';
+        li.innerHTML = `
+          <button type="button" onclick="toggleWish(${idx})" class="flex items-center gap-2 text-left flex-1 cursor-pointer">
+            <span class="text-sm">${item.done ? '💚' : '琥'}</span>
+            <span class="${item.done ? 'line-through opacity-60' : 'font-medium'}">${escapeHtml(item.text)}</span>
+          </button>
+          <button type="button" onclick="deleteWish(${idx})" class="text-dino-moss/60 hover:text-red-600 px-1 cursor-pointer" title="Quitar">✕</button>
+        `;
+        ul.appendChild(li);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function toggleWish(idx) {
+      if (wishesList[idx]) {
+        wishesList[idx].done = !wishesList[idx].done;
+        saveWishes();
+        renderWishes();
+        if (wishesList[idx].done) triggerRawrShower(15);
+      }
+    }
+
+    function deleteWish(idx) {
+      wishesList.splice(idx, 1);
+      saveWishes();
+      renderWishes();
+    }
+
+    const wishForm = document.getElementById('wish-form');
+    if (wishForm) {
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('wish-input');
+        const val = input.value.trim();
+        if (!val) return;
+        wishesList.unshift({ text: val, done: false });
+        input.value = '';
+        saveWishes();
+        renderWishes();
+        triggerRawrShower(12);
+      });
+    }
+
+    // Multiplicador de Amor Jurásico
+    let loveMultiplier = 100;
+    const btnBoostLove = document.getElementById('btn-boost-love');
+    if (btnBoostLove) {
+      btnBoostLove.addEventListener('click', () => {
+        loveMultiplier = loveMultiplier * 10;
+        const label = document.getElementById('love-meter-label');
+        if (loveMultiplier > 1000000000) {
+          label.textContent = '∞ Más allá del universo';
+        } else {
+          label.textContent = `${loveMultiplier.toLocaleString('es-ES')}% Infinito`;
+        }
+        triggerRawrShower(20);
+      });
+    }
+
+    // =========================================================================
+    // 6.7 RAZONES PARA CASARME CONTIGO & COFRE DE VOTOS SELLADOS
+    // =========================================================================
+    const marryReasons = [
+      "Porque contigo entendí que el hogar no es una dirección en el mapa, sino el lugar donde tú me abrazas y me miras con amor.",
+      "Porque en los días difíciles no quiero a nadie más a mi lado que no seas tú, sosteniendo mi mano y recordándome que todo estará bien.",
+      "Porque me haces querer ser un mejor hombre cada mañana, digno de la mujer tan extraordinaria que eres.",
+      "Porque imaginar mi futuro sin tu risa, tus abrazos y tus ocurrencias simplemente no tiene ningún sentido.",
+      "Porque desde aquel 16/10/2000 el universo preparó el corazón más noble para que un día pudiera llamarte mi esposa.",
+      "Porque quiero despertar a tu lado cada domingo, celebrar cada aniversario y envejecer juntos contando nuestra historia.",
+      "Porque contigo hasta el plan más sencillo se convierte en el mejor recuerdo de mi semana.",
+      "Porque amo tu alma, tu forma de cuidar a quienes quieres y la paz infinita que siento cuando te tengo cerca."
+    ];
+    let marryReasonIdx = 0;
+
+    const btnNextMarryReason = document.getElementById('btn-next-marry-reason');
+    if (btnNextMarryReason) {
+      btnNextMarryReason.addEventListener('click', () => {
+        marryReasonIdx = (marryReasonIdx + 1) % marryReasons.length;
+        document.getElementById('marry-reason-num').textContent = String(marryReasonIdx + 1);
+        const textEl = document.getElementById('marry-reason-text');
+        textEl.style.opacity = '0';
+        setTimeout(() => {
+          textEl.textContent = `"${marryReasons[marryReasonIdx]}"`;
+          textEl.style.transition = 'opacity 0.35s ease';
+          textEl.style.opacity = '1';
+        }, 120);
+        triggerRawrShower(10);
+      });
+    }
+
+    const VOWS_STORAGE_KEY = 'amor_jurasico_vows_v1';
+    const lifeVowsData = [
+      { id: 0, text: 'Amarte, respetarte y hacerte sentir la mujer más valorada todos los días.' },
+      { id: 1, text: 'Construir juntos nuestro hogar lleno de paz, risas, apoyo mutuo y aventura.' },
+      { id: 2, text: 'Ser tu compañero fiel en las alegrías y tu refugio seguro en cualquier tormenta.' },
+      { id: 3, text: 'Llegar al altar contigo y envejecer tomados de la mano hasta el final de nuestros días.' }
+    ];
+    let sealedVows = [false, false, false, false];
+
+    function loadVows() {
+      try {
+        const saved = localStorage.getItem(VOWS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 4) {
+            sealedVows = parsed;
+          }
+        }
+      } catch (e) {}
+      renderVows();
+    }
+
+    function toggleVow(idx) {
+      sealedVows[idx] = !sealedVows[idx];
+      try {
+        localStorage.setItem(VOWS_STORAGE_KEY, JSON.stringify(sealedVows));
+      } catch (e) {}
+      renderVows();
+      if (sealedVows[idx]) {
+        triggerRawrShower(18);
+      }
+    }
+
+    function renderVows() {
+      const container = document.getElementById('vows-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let sealedCount = 0;
+      lifeVowsData.forEach((vow, idx) => {
+        const isSealed = sealedVows[idx];
+        if (isSealed) sealedCount++;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleVow(idx);
+        btn.className = `w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
+          isSealed
+            ? 'bg-dino-deep text-dino-cream border-dino-gold shadow-md'
+            : 'bg-white/75 hover:bg-white text-dino-deep border-dino-moss/20'
+        }`;
+        btn.innerHTML = `
+          <span class="text-lg shrink-0 mt-0.5">${isSealed ? '💍' : '🐾'}</span>
+          <span class="text-xs leading-snug flex-1 ${isSealed ? 'font-medium' : ''}">${vow.text}</span>
+          <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full shrink-0 ${
+            isSealed ? 'bg-dino-gold text-dino-deep' : 'bg-dino-moss/15 text-dino-moss'
+          }">${isSealed ? 'Sellado' : 'Sellar'}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      const badge = document.getElementById('vows-sealed-badge');
+      if (badge) badge.textContent = `${sealedCount}/4 Sellados`;
+
+      const banner = document.getElementById('vows-complete-banner');
+      if (banner) {
+        if (sealedCount === 4) {
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    function initJurassicApp() {
+      loadUserNames();
+      loadWishes();
+      loadVows();
+      renderDailyMessage(new Date());
+      updateLiveOriginClock();
+      setInterval(updateLiveOriginClock, 1000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initJurassicApp);
+    } else {
+      initJurassicApp();
+    }
+  </script>
+</body>
+</html>
