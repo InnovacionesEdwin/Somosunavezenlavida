@@ -176,6 +176,15 @@
       transform-origin: center;
       animation: dinoBlink 4.2s infinite;
     }
+
+    /* ===== Novedades: brillo, aparición y luciérnagas ===== */
+    .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s ease, transform .35s ease; }
+    .reveal.visible { opacity: 1; translate: 0 0; }
+    .firefly { position: fixed; width: 5px; height: 5px; border-radius: 50%; background: #FDE68A; box-shadow: 0 0 12px 4px rgba(253,230,138,.6); pointer-events: none; z-index: 1; animation: firefly var(--t) ease-in-out infinite alternate; }
+    @keyframes firefly { 0% { transform: translate(0,0); opacity: .1; } 50% { opacity: .9; } 100% { transform: translate(var(--x), var(--y)); opacity: .2; } }
+    .tap-heart { position: fixed; pointer-events: none; z-index: 9998; animation: tapHeart .9s ease-out forwards; }
+    @keyframes tapHeart { to { transform: translateY(-60px) scale(1.5); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .firefly, .tap-heart, .rawr-particle { display: none; } .reveal { opacity: 1; translate: 0 0; transition: none; } }
   </style>
 </head>
 <body class="jurassic-bg min-h-screen antialiased selection:bg-dino-mint selection:text-dino-deep">
@@ -226,6 +235,34 @@
 
     <!-- BENTO GRID PRINCIPAL (2026 Architecture) -->
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+
+      <!-- 0. TU MOMENTO DE HOY -->
+      <section class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span id="greet-label" class="text-xs uppercase tracking-widest text-dino-mint font-semibold">Hola</span>
+            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-1"><span id="greet-icon">🦕</span> <span class="js-her-name text-dino-gold">Mi Amor</span></h2>
+            <p id="greet-text" class="text-sm text-dino-sage mt-2"></p>
+          </div>
+          <p id="streak-text" class="mt-4 text-xs font-semibold text-dino-cream bg-dino-deep/70 rounded-xl px-3 py-2"></p>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 text-center flex flex-col items-center justify-between">
+          <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Sorpresa de hoy</span>
+          <button id="btn-gift" class="text-6xl my-3 animate-float cursor-pointer" aria-label="Abrir la sorpresa de hoy">🎁</button>
+          <p id="gift-text" class="font-serif text-base text-dino-cream" aria-live="polite">Toca el regalo. Mañana habrá otro.</p>
+        </div>
+
+        <div class="bento-card-cream rounded-3xl p-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-dino-moss">Juntos desde el 21/12/2018</span>
+          <p class="font-serif text-3xl font-bold mt-1"><span id="together-days">--</span> días</p>
+          <div class="mt-3 space-y-2 text-sm">
+            <p id="count-anniv" class="bg-white/70 rounded-xl px-3 py-2"></p>
+            <p id="count-bday" class="bg-white/70 rounded-xl px-3 py-2"></p>
+          </div>
+        </div>
+      </section>
+
 
       <!-- 1. HERO & DEDICATORIA DIARIA INFINITA DESDE EL 16/10/2000 (Ocupa 8 columnas en escritorio) -->
       <section class="lg:col-span-8 bento-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between relative overflow-hidden">
@@ -771,7 +808,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Banda Sonora de Nuestro Amor</span>
-            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Siempre pensamos en este futuro verdad<span class="js-her-name text-dino-mint">Mi Dino</span> 🎶🦕</h2>
+            <h2 class="font-serif text-2xl font-bold text-dino-cream mt-0.5">Una canción dedicada para ti, <span class="js-her-name text-dino-mint">Mi Amor</span> 🎶🦕</h2>
             <p class="text-xs sm:text-sm text-dino-sage mt-1">
               Dale play y escucha cada palabra desde el inicio hasta el minuto 1:45 pensando en todo lo que siento por ti.
             </p>
@@ -1720,6 +1757,150 @@
     } else {
       initJurassicApp();
     }
+  </script>
+
+  <!-- Sobre de bienvenida (una vez al día) -->
+  <div id="welcome" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-6 bg-dino-deep/95 text-center">
+    <div>
+      <button id="btn-welcome" class="text-8xl animate-heartbeat cursor-pointer" aria-label="Abrir sobre">💌</button>
+      <p class="font-serif text-2xl text-dino-cream mt-6">Tienes un mensaje de hoy, <span class="js-her-name text-dino-gold">Mi Amor</span></p>
+      <p class="text-sm text-dino-sage mt-2">Toca el sobre para abrirlo</p>
+    </div>
+  </div>
+
+  <!-- Dino compañero -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+    <p id="pet-bubble" class="hidden max-w-[220px] bg-dino-cream text-dino-deep text-sm font-semibold rounded-2xl rounded-br-sm px-4 py-2 shadow-xl" aria-live="polite"></p>
+    <button id="btn-pet" class="w-14 h-14 rounded-full bg-dino-moss border-2 border-dino-mint text-3xl shadow-xl animate-float cursor-pointer" aria-label="Hablar con el dino">🦕</button>
+  </div>
+
+  <script>
+  (() => {
+    const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    const $ = id => document.getElementById(id);
+    const dayNum = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    const pick = (list, n) => list[n % list.length];
+    let shownDay = null;
+
+    const gifts = [
+      '🤗 Vale por un abrazo largo, sin apuro.', '🍦 Hoy te mereces tu antojo favorito.',
+      '🎶 Escucha nuestra canción y piensa en mí.', '💆 Vale por un masaje cuando quieras.',
+      '📸 Pídeme que recordemos juntos una foto bonita.', '🌅 Vale por un paseo para ver el atardecer.',
+      '💋 Vale por todos los besos que quieras.', '🎬 Tú eliges la próxima película.',
+      '📞 Vale por una llamada solo para escucharte.', '🌷 Recuerda: eres muy importante para mí.',
+      '🍳 Vale por un desayuno hecho con cariño.', '✨ Hoy celebra algo que hiciste bien. Yo ya estoy orgulloso.'
+    ];
+    const petLines = [
+      '¡Rawr! Te amo 💚', '¿Ya tomaste agua, mi dino?', 'Qué bonito verte por aquí 🥰',
+      'Un abrazo de cuello largo para ti 🦕', 'Eres mi persona favorita ✨', 'Sonríe, que te queda precioso 💛'
+    ];
+
+    function nextDate(month, day, now) {
+      let d = new Date(now.getFullYear(), month, day);
+      if (dayNum(d) < dayNum(now)) d = new Date(now.getFullYear() + 1, month, day);
+      return d;
+    }
+
+    function refreshToday() {
+      const now = new Date(), today = dayNum(now), h = now.getHours();
+      const [label, icon, text] = h >= 5 && h < 12
+        ? ['Buenos días', '🌞', 'Que tu día empiece sabiendo cuánto te quiero.']
+        : h >= 12 && h < 19
+        ? ['Buenas tardes', '🌿', 'Haz una pausa: alguien está pensando en ti.']
+        : ['Buenas noches', '🌙', 'Descansa bonito. Mañana te espera otra sorpresa.'];
+      $('greet-label').textContent = label;
+      $('greet-icon').textContent = icon;
+      $('greet-text').textContent = text;
+      if (today === shownDay) return;
+      shownDay = today;
+
+      // Racha de visitas (se guarda en este navegador)
+      let st = null;
+      try { st = JSON.parse(read('amor_jurasico_streak_v1')); } catch (e) {}
+      let count = 1;
+      if (st && st.day === today) count = st.count;
+      else if (st && st.day === today - 1) count = st.count + 1;
+      write('amor_jurasico_streak_v1', JSON.stringify({ day: today, count }));
+      $('streak-text').textContent = `🔥 Racha: ${count} ${count === 1 ? 'día' : 'días seguidos'} visitando nuestro rincón`;
+
+      // Aniversario y cumpleaños
+      $('together-days').textContent = (today - dayNum(new Date(2018, 11, 21))).toLocaleString('es-ES');
+      let party = false;
+      [['count-anniv', 11, 21, 2018, '💞', 'aniversario'], ['count-bday', 9, 16, 2000, '🎂', 'cumpleaños']].forEach(([id, m, d, year, ic, name]) => {
+        const next = nextDate(m, d, now), left = dayNum(next) - today, years = next.getFullYear() - year;
+        if (left === 0) party = true;
+        $(id).textContent = left === 0
+          ? `${ic} ¡Hoy es ${name === 'aniversario' ? 'nuestro aniversario' : 'tu cumpleaños'} número ${years}! 🎉`
+          : `${ic} ${left === 1 ? 'Falta 1 día' : `Faltan ${left} días`} para ${name === 'aniversario' ? `nuestro aniversario #${years}` : `tu cumpleaños #${years}`}`;
+      });
+
+      // Regalo del día
+      const opened = read('amor_jurasico_gift_v1') === String(today);
+      $('btn-gift').textContent = opened ? '💝' : '🎁';
+      $('gift-text').textContent = opened ? pick(gifts, today) : 'Toca el regalo. Mañana habrá otro.';
+
+      if (read('amor_jurasico_welcome_v1') !== String(today)) $('welcome').classList.remove('hidden');
+      else if (party) triggerRawrShower(40);
+      $('welcome').dataset.party = party ? '1' : '';
+    }
+
+    $('btn-gift').addEventListener('click', () => {
+      write('amor_jurasico_gift_v1', String(shownDay));
+      $('btn-gift').textContent = '💝';
+      $('gift-text').textContent = pick(gifts, shownDay);
+      triggerRawrShower(14);
+    });
+
+    $('btn-welcome').addEventListener('click', () => {
+      write('amor_jurasico_welcome_v1', String(shownDay));
+      $('welcome').classList.add('hidden');
+      triggerRawrShower($('welcome').dataset.party ? 40 : 24);
+    });
+
+    let petIdx = 0, petTimer;
+    $('btn-pet').addEventListener('click', () => {
+      const b = $('pet-bubble');
+      b.textContent = petLines[petIdx++ % petLines.length];
+      b.classList.remove('hidden');
+      clearTimeout(petTimer);
+      petTimer = setTimeout(() => b.classList.add('hidden'), 3500);
+    });
+
+    // Corazoncitos al tocar la pantalla
+    document.addEventListener('pointerdown', e => {
+      const el = document.createElement('span');
+      el.className = 'tap-heart';
+      el.textContent = '💚';
+      el.style.left = `${e.clientX - 8}px`;
+      el.style.top = `${e.clientY - 12}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    });
+
+    // Luciérnagas
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('span');
+      f.className = 'firefly';
+      f.style.left = `${Math.random() * 100}vw`;
+      f.style.top = `${Math.random() * 100}vh`;
+      f.style.setProperty('--t', `${4 + Math.random() * 6}s`);
+      f.style.setProperty('--x', `${Math.random() * 120 - 60}px`);
+      f.style.setProperty('--y', `${Math.random() * 120 - 60}px`);
+      document.body.appendChild(f);
+    }
+
+    // Aparición suave al bajar
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(list => list.forEach(x => {
+        if (x.isIntersecting) { x.target.classList.add('visible'); io.unobserve(x.target); }
+      }), { threshold: 0.08 });
+      document.querySelectorAll('main > section, main > aside').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    }
+
+    refreshToday();
+    setInterval(refreshToday, 60000);
+  })();
   </script>
 </body>
 </html>
