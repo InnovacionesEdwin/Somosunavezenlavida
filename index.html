@@ -341,7 +341,7 @@
         </div>
 
         <!-- Ilustración SVG Dinámica e Interactiva: Dos Brachiosaurus enamorados -->
-        <div id="dino-couple-stage" class="my-3 flex flex-col justify-center items-center cursor-pointer group select-none" title="Tócame para enviarles amor 🦕💚">
+        <div id="dino-couple-stage" class="my-3 flex flex-col justify-center items-center cursor-pointer group select-none" title="Tócame para enviarles amor 🦕💚" role="button" tabindex="0" aria-label="Escuchar un rugido de amor">
           <svg class="w-52 h-44 drop-shadow-md transition-transform duration-300 group-hover:scale-105" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- Aura suave de fondo -->
             <circle cx="120" cy="108" r="76" fill="#34D399" fill-opacity="0.14"/>
@@ -392,6 +392,7 @@
           <span class="text-[11px] font-medium text-dino-moss/80 group-hover:text-dino-deep transition-colors -mt-1">
             Tócanos para enviar un rugido de amor ✨
           </span>
+          <p id="roar-message" class="mt-2 min-h-[1.75rem] font-serif text-lg font-bold text-dino-moss text-center" aria-live="polite"></p>
         </div>
 
         <!-- Reloj en Vivo desde el 16/10/2000 hasta hoy -->
@@ -425,6 +426,61 @@
           </p>
         </div>
       </aside>
+
+      <!-- 2.5 NUESTROS RECUERDOS: PRIMERA Y ÚLTIMA -->
+      <script>
+        // Si una foto no carga desde GitHub, prueba la ruta dentro del mismo proyecto
+        function fotoRespaldo(img) {
+          if (img.dataset.respaldo) {
+            img.src = img.dataset.respaldo;
+            delete img.dataset.respaldo;
+          } else {
+            img.onerror = null;
+            img.parentElement.innerHTML = '<p class="h-80 flex items-center justify-center text-center text-sm px-4">📷 No se pudo cargar esta foto 💚</p>';
+          }
+        }
+      </script>
+      <section class="lg:col-span-12 bento-card rounded-3xl p-6 sm:p-9">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="text-xs uppercase tracking-widest text-dino-gold font-semibold">Nuestros Recuerdos • Para Darcy</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-dino-cream leading-snug mt-2">
+            "Si te hubiese conocido desde la infancia, te elegiría como mi <span class="text-dino-gold">primera y última</span> pareja."
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
+          <figure class="bg-dino-cream text-dino-deep rounded-2xl p-3 pb-4 shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-300">
+            <div class="rounded-xl overflow-hidden bg-dino-sand">
+              <img
+                src="https://raw.githubusercontent.com/InnovacionesEdwin/Somosunavezenlavida/main/images1/recuerdo-1.jpg"
+                data-respaldo="images1/recuerdo-1.jpg"
+                alt="Nuestro recuerdo 1"
+                loading="lazy"
+                onerror="fotoRespaldo(this)"
+                class="w-full h-80 sm:h-96 object-contain" />
+            </div>
+            <figcaption class="font-serif italic text-center text-base mt-3">"Contigo quiero la primera página de cada recuerdo..."</figcaption>
+          </figure>
+          <figure class="bg-dino-cream text-dino-deep rounded-2xl p-3 pb-4 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300">
+            <div class="rounded-xl overflow-hidden bg-dino-sand">
+              <img
+                src="https://raw.githubusercontent.com/InnovacionesEdwin/Somosunavezenlavida/main/images1/recuerdo-2.jpg"
+                data-respaldo="images1/recuerdo-2.jpg"
+                alt="Nuestro recuerdo 2"
+                loading="lazy"
+                onerror="fotoRespaldo(this)"
+                class="w-full h-80 sm:h-96 object-contain" />
+            </div>
+            <figcaption class="font-serif italic text-center text-base mt-3">"...y también la última de mi historia." 💚</figcaption>
+          </figure>
+        </div>
+
+        <div class="max-w-2xl mx-auto mt-8 text-center space-y-3 text-sm sm:text-base text-dino-sage leading-relaxed">
+          <p>Me habría encantado conocer a la niña que fuiste, compartir juegos contigo y verte crecer hasta convertirte en la mujer que hoy admiro.</p>
+          <p>No puedo volver atrás, pero sí puedo elegirte en cada día que viene. Y si la vida me dejara empezar de nuevo desde niño, te buscaría antes, para quererte por más tiempo.</p>
+          <p class="font-serif text-lg text-dino-cream">Mi primera elección y la última: tú, Darcy. 🦕💚🦖</p>
+        </div>
+      </section>
 
       <!-- 3. CARTAS DE AMOR JURÁSICAS INTERACTIVAS (7 columnas) -->
       <section class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8">
@@ -1520,12 +1576,190 @@
       triggerRawrShower(26);
     });
 
+    // ===== Rugido de amor: sonido de dinosaurio + "Te amo, Darcy" =====
+    // Tu audio: voz.mp3 debe estar en la misma carpeta que index.html
+    const MI_AUDIO = 'voz.mp3';
+    // Pon true si voz.mp3 tiene SOLO tu voz y quieres que antes suene el rugido
+    const RUGIDO_ANTES = false;
+    const FRASE_FINAL = 'Te amo, Darcy';
+    let audioCtx = null;
+    let roarBusy = false;
+    const miVoz = MI_AUDIO ? new Audio(MI_AUDIO) : null;
+    if (miVoz) miVoz.preload = 'auto';
+
+    // Un rugido sintetizado: tono grave con "gruñido" + soplo de aire
+    function playRoar(ctx, start, dur, pitch, volume) {
+      const end = start + dur;
+      const out = ctx.createGain();
+      out.gain.setValueAtTime(0.0001, start);
+      out.gain.exponentialRampToValueAtTime(volume, start + dur * 0.18);
+      out.gain.setValueAtTime(volume, start + dur * 0.6);
+      out.gain.exponentialRampToValueAtTime(0.0001, end);
+      out.connect(ctx.destination);
+
+      // El filtro se abre y se cierra, como la boca al rugir
+      const mouth = ctx.createBiquadFilter();
+      mouth.type = 'lowpass';
+      mouth.Q.value = 5;
+      mouth.frequency.setValueAtTime(300, start);
+      mouth.frequency.exponentialRampToValueAtTime(1300, start + dur * 0.35);
+      mouth.frequency.exponentialRampToValueAtTime(350, end);
+
+      // Vibración rápida que da la textura de gruñido
+      const growl = ctx.createGain();
+      growl.gain.value = 0.65;
+      const lfo = ctx.createOscillator();
+      const depth = ctx.createGain();
+      lfo.frequency.value = 28;
+      depth.gain.value = 0.35;
+      lfo.connect(depth).connect(growl.gain);
+      mouth.connect(growl).connect(out);
+
+      const sources = [lfo];
+      [['sawtooth', 1, 0.5], ['sawtooth', 1.012, 0.35], ['square', 0.5, 0.2]].forEach(([type, mult, level]) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(pitch * mult * 0.8, start);
+        osc.frequency.exponentialRampToValueAtTime(pitch * mult * 1.35, start + dur * 0.3);
+        osc.frequency.exponentialRampToValueAtTime(pitch * mult * 0.65, end);
+        g.gain.value = level;
+        osc.connect(g).connect(mouth);
+        sources.push(osc);
+      });
+
+      const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      const noiseGain = ctx.createGain();
+      noise.buffer = buffer;
+      noiseGain.gain.value = 0.22;
+      noise.connect(noiseGain).connect(mouth);
+      sources.push(noise);
+
+      sources.forEach(n => { n.start(start); n.stop(end); });
+    }
+
+    // Chillido tierno de dino bebé
+    function playChirp(ctx, start, from, to) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(from, start);
+      osc.frequency.exponentialRampToValueAtTime(to, start + 0.16);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.22, start + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.22);
+    }
+
+    function spanishVoice() {
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('es'));
+      return voices.find(v => /es[-_](PE|US|MX|419)/i.test(v.lang)) || voices[0] || null;
+    }
+
+    function sayLove() {
+      document.getElementById('roar-message').textContent = `${FRASE_FINAL} 💚`;
+      if (!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(`${FRASE_FINAL}.`);
+      const voice = spanishVoice();
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : 'es-US';
+      u.rate = 0.85;
+      u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Genera el rugido y devuelve cuántos milisegundos dura
+    function synthRoar() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return 0;
+      audioCtx = audioCtx || new AudioCtx();
+      audioCtx.resume();
+      const t = audioCtx.currentTime + 0.05;
+      playRoar(audioCtx, t, 1.2, 105, 0.5);        // rugido del primer dino
+      playRoar(audioCtx, t + 1.15, 1.0, 150, 0.4); // respuesta de su pareja
+      playChirp(audioCtx, t + 2.25, 500, 950);
+      playChirp(audioCtx, t + 2.5, 650, 1200);
+      return 2850;
+    }
+
+    // En iPhone la voz del navegador debe activarse en el mismo instante del toque
+    function unlockSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const unlock = new SpeechSynthesisUtterance('.');
+      unlock.volume = 0;
+      window.speechSynthesis.speak(unlock);
+    }
+
+    function finishRoar() {
+      document.getElementById('roar-message').textContent = `${FRASE_FINAL} 💚`;
+      roarBusy = false;
+    }
+
+    // Respaldo si voz.mp3 no carga: rugido generado + voz del navegador
+    function playBackup(wait) {
+      setTimeout(() => {
+        sayLove();
+        setTimeout(finishRoar, 1800);
+      }, wait);
+    }
+
+    function playLoveRoar() {
+      triggerRawrShower(18);
+      if (roarBusy) return;
+      roarBusy = true;
+      const message = document.getElementById('roar-message');
+      message.textContent = '¡Roooaaar! 🦕🦖';
+
+      if (!miVoz) {
+        unlockSpeech();
+        playBackup(synthRoar());
+        return;
+      }
+
+      let failed = false;
+      const onFail = (e) => {
+        if (failed) return;
+        failed = true;
+        console.warn('No se pudo reproducir voz.mp3:', e);
+        playBackup(RUGIDO_ANTES ? 0 : synthRoar());
+      };
+      miVoz.onended = finishRoar;
+      miVoz.onerror = onFail;
+      if (miVoz.error) miVoz.load(); // reintenta si antes falló
+
+      if (!RUGIDO_ANTES) {
+        unlockSpeech();
+        miVoz.currentTime = 0;
+        miVoz.play().catch(onFail);
+        return;
+      }
+
+      // Activa el audio durante el toque y lo reproduce después del rugido
+      unlockSpeech();
+      miVoz.muted = true;
+      const unlocked = miVoz.play().then(() => miVoz.pause()).catch(() => {});
+      const wait = synthRoar();
+      setTimeout(() => unlocked.then(() => {
+        miVoz.muted = false;
+        miVoz.currentTime = 0;
+        miVoz.play().catch(onFail);
+      }), wait);
+    }
+
     const dinoCoupleStage = document.getElementById('dino-couple-stage');
     if (dinoCoupleStage) {
-      dinoCoupleStage.addEventListener('click', () => {
-        triggerRawrShower(18);
+      dinoCoupleStage.addEventListener('click', playLoveRoar);
+      dinoCoupleStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playLoveRoar(); }
       });
     }
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); // precarga las voces
 
     // =========================================================================
     // 6.5 BOTIQUÍN EMOCIONAL JURÁSICO, ÁMBAR DE DESEOS Y MEDIDOR DE AMOR
