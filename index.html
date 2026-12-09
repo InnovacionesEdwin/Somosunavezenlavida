@@ -5,10 +5,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dino Amor-Jurásico — Contigo cada día, Naciste el 16/10/2000 & estuvimos un 21/12/2018</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Tipografías Editoriales y Modernas -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,7 +89,7 @@
 
     /* Fondo orgánico con gradientes radiales sutiles */
     .jurassic-bg {
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 10%, rgba(52, 211, 153, 0.14) 0%, transparent 40%),
         radial-gradient(circle at 85% 25%, rgba(234, 179, 8, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 50% 80%, rgba(136, 176, 152, 0.12) 0%, transparent 50%);
@@ -184,7 +184,16 @@
     @keyframes firefly { 0% { transform: translate(0,0); opacity: .1; } 50% { opacity: .9; } 100% { transform: translate(var(--x), var(--y)); opacity: .2; } }
     .tap-heart { position: fixed; pointer-events: none; z-index: 9998; animation: tapHeart .9s ease-out forwards; }
     @keyframes tapHeart { to { transform: translateY(-60px) scale(1.5); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .firefly, .tap-heart, .rawr-particle { display: none; } .reveal { opacity: 1; translate: 0 0; transition: none; } }
+
+    /* ===== Invitación de Año Nuevo: destellos y botones ===== */
+    .nye-spark { position: absolute; left: var(--l); top: var(--t); font-size: 1.4rem; pointer-events: none; animation: nyeSpark 2.6s ease-in-out infinite; animation-delay: var(--d); }
+    @keyframes nyeSpark { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(20deg); } }
+    #btn-nye-yes { transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .3s ease; }
+    #btn-nye-no { transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease; }
+    @keyframes nyeGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(234,179,8,.45); } 50% { box-shadow: 0 0 0 14px rgba(234,179,8,0); } }
+    .nye-glow { animation: nyeGlow 2s ease-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) { .firefly, .tap-heart, .rawr-particle, .nye-spark { display: none; } .nye-glow { animation: none; } .reveal { opacity: 1; translate: 0 0; transition: none; } }
   </style>
 </head>
 <body class="jurassic-bg min-h-screen antialiased selection:bg-dino-mint selection:text-dino-deep">
@@ -272,7 +281,7 @@
             <span class="w-2 h-2 rounded-full bg-dino-mint animate-ping"></span>
             <span id="display-date-label">Cargando fecha...</span>
           </div>
-          
+
           <span id="day-number-badge" class="text-xs font-mono text-dino-sage bg-dino-deep/50 px-3 py-1.5 rounded-full border border-dino-sage/20">
             Día #1 desde el 16/10/2000
           </span>
@@ -286,7 +295,7 @@
           <blockquote id="daily-dedication-text" class="font-serif text-2xl sm:text-3xl lg:text-4xl leading-snug text-dino-cream font-normal tracking-tight">
             "Incluso si cayera un meteorito hoy, volvería a cruzar millones de años de evolución solo para encontrarte y volver a elegirte."
           </blockquote>
-          
+
           <!-- Acción rápida: Copiar dedicatoria -->
           <div class="mt-4 flex items-center gap-3">
             <button id="btn-copy-quote" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dino-deep/70 hover:bg-dino-moss border border-dino-sage/25 text-xs text-dino-sage hover:text-dino-cream transition-colors cursor-pointer">
@@ -314,10 +323,10 @@
           <!-- Selector de Fecha (Cápsula del Tiempo con acceso rápido al 16/10/2000) -->
           <div class="flex flex-wrap items-center gap-2 bg-dino-deep/70 p-2 rounded-2xl border border-dino-sage/20">
             <label for="date-traveler" class="text-xs text-dino-sage pl-1.5 hidden sm:inline">Cápsula:</label>
-            <input 
-              type="date" 
-              id="date-traveler" 
-              min="2000-01-01" 
+            <input
+              type="date"
+              id="date-traveler"
+              min="2000-01-01"
               max="2150-12-31"
               class="bg-dino-forest text-dino-cream text-xs sm:text-sm rounded-xl px-2.5 py-1.5 border border-dino-sage/30 focus:outline-none focus:border-dino-mint cursor-pointer"
             />
@@ -401,7 +410,7 @@
             <span class="text-[11px] uppercase tracking-wider text-dino-sage font-semibold">Tiempo desde el 16/10/2000</span>
             <span class="w-2 h-2 rounded-full bg-dino-mint animate-pulse"></span>
           </div>
-          
+
           <div class="grid grid-cols-4 gap-1.5 text-center my-2">
             <div class="bg-dino-forest/90 rounded-xl py-2 px-1 border border-dino-sage/15">
               <span id="live-days" class="font-mono font-bold text-base sm:text-lg text-dino-mint block leading-none">--</span>
@@ -611,7 +620,7 @@
 
         <!-- Zona Interactiva del Huevo -->
         <div id="egg-stage" class="my-6 flex flex-col items-center justify-center min-h-[190px] bg-dino-deep/50 rounded-2xl p-5 border border-dashed border-dino-sage/30 relative">
-          
+
           <!-- Estado 1: Huevo Intacto / Agrietándose -->
           <button id="dino-egg-btn" class="focus:outline-none cursor-pointer transition-transform active:scale-90 select-none" aria-label="Romper huevo de dinosaurio">
             <svg id="egg-svg" class="w-32 h-36 drop-shadow-xl" viewBox="0 0 140 160" fill="none">
@@ -906,6 +915,94 @@
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-dino-moss hover:bg-dino-mint hover:text-dino-deep text-dino-cream font-semibold transition-colors">
             <span>▶ Ver en YouTube (desde 0:00)</span>
           </a>
+        </div>
+      </section>
+
+      <!-- 7. INVITACIÓN ESPECIAL: 31 DE DICIEMBRE 11:59 PM (12 columnas) -->
+      <section id="nye-invite" class="lg:col-span-12 bento-card rounded-3xl p-6 sm:p-10 relative overflow-hidden text-center" style="border-color: rgba(234,179,8,0.45);">
+        <!-- Brillos de fondo -->
+        <div class="absolute -left-20 -top-20 w-72 h-72 rounded-full bg-dino-mint/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-dino-gold/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Destellos tipo fuegos artificiales -->
+        <span class="nye-spark" style="--l:6%;--t:12%;--d:0s">✨</span>
+        <span class="nye-spark" style="--l:90%;--t:10%;--d:.6s">🎆</span>
+        <span class="nye-spark" style="--l:14%;--t:70%;--d:1.2s">🎇</span>
+        <span class="nye-spark" style="--l:84%;--t:62%;--d:.3s">✨</span>
+        <span class="nye-spark" style="--l:48%;--t:4%;--d:1.6s">⭐</span>
+        <span class="nye-spark" style="--l:4%;--t:42%;--d:2s">💛</span>
+        <span class="nye-spark" style="--l:94%;--t:38%;--d:.9s">💚</span>
+
+        <div class="relative max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-dino-gold/15 border border-dino-gold/40 text-dino-gold text-xs font-bold uppercase tracking-wider">
+            <span>🎆</span>
+            <span>Invitación Especial • Fin de Año</span>
+          </div>
+
+          <!-- Pareja de dinos con corazón -->
+          <div class="flex items-end justify-center gap-2 sm:gap-4 my-6 select-none" aria-hidden="true">
+            <span class="inline-block text-6xl sm:text-7xl animate-sway-left">🦕</span>
+            <span class="inline-block text-4xl sm:text-5xl animate-heartbeat mb-6">💚</span>
+            <span class="inline-block text-6xl sm:text-7xl animate-sway-right">🦖</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-dino-cream leading-tight">
+            ¿Quieres pasar el <span class="text-dino-gold">31 de diciembre a las 11:59 pm</span> al lado de tu <span class="text-dino-mint">Dino-Amor</span>?
+          </h2>
+
+          <p class="text-sm sm:text-base text-dino-sage leading-relaxed mt-4 max-w-2xl mx-auto">
+            Quiero que el último minuto del año sea contigo, <span class="js-her-name text-dino-cream font-semibold">Mi Amor</span>… y que el primer abrazo del año nuevo también sea tuyo. 🎇
+          </p>
+
+          <!-- Cuenta regresiva al 31/12 11:59 pm -->
+          <div class="mt-6 inline-block bg-dino-deep/80 rounded-2xl p-4 border border-dino-gold/30">
+            <p id="nye-count-label" class="text-[11px] uppercase tracking-wider text-dino-gold font-bold mb-2">Faltan para nuestro minuto mágico</p>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-dino-forest/90 rounded-xl py-2 px-3 border border-dino-sage/15">
+                <span id="nye-days" class="font-mono font-bold text-xl sm:text-2xl text-dino-mint block leading-none">--</span>
+                <span class="text-[10px] text-dino-sage uppercase mt-1 block">Días</span>
+              </div>
+              <div class="bg-dino-forest/90 rounded-xl py-2 px-3 border border-dino-sage/15">
+                <span id="nye-hours" class="font-mono font-bold text-xl sm:text-2xl text-dino-cream block leading-none">--</span>
+                <span class="text-[10px] text-dino-sage uppercase mt-1 block">Hrs</span>
+              </div>
+              <div class="bg-dino-forest/90 rounded-xl py-2 px-3 border border-dino-sage/15">
+                <span id="nye-mins" class="font-mono font-bold text-xl sm:text-2xl text-dino-cream block leading-none">--</span>
+                <span class="text-[10px] text-dino-sage uppercase mt-1 block">Min</span>
+              </div>
+              <div class="bg-dino-forest/90 rounded-xl py-2 px-3 border border-dino-sage/15">
+                <span id="nye-secs" class="font-mono font-bold text-xl sm:text-2xl text-dino-gold block leading-none">--</span>
+                <span class="text-[10px] text-dino-sage uppercase mt-1 block">Seg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pregunta con botones Sí / No -->
+          <div id="nye-question" class="mt-8">
+            <div class="relative flex flex-wrap items-center justify-center gap-4 min-h-[90px]">
+              <button id="btn-nye-yes" class="nye-glow px-8 py-4 rounded-2xl bg-gradient-to-r from-dino-gold to-dino-amber text-dino-deep font-bold text-lg shadow-lg shadow-dino-gold/30 cursor-pointer">
+                💚 ¡Sí, contigo!
+              </button>
+              <button id="btn-nye-no" class="px-6 py-3 rounded-2xl bg-dino-deep/80 border border-dino-sage/30 text-dino-sage font-semibold text-sm cursor-pointer">
+                No 🙈
+              </button>
+            </div>
+            <p id="nye-no-msg" class="mt-4 min-h-[1.75rem] font-serif text-lg text-dino-gold" aria-live="polite"></p>
+          </div>
+
+          <!-- Respuesta al decir Sí -->
+          <div id="nye-answer" class="hidden mt-8 p-6 rounded-3xl bento-card-cream" aria-live="polite">
+            <p class="text-5xl mb-2">🎆💍🎆</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-dino-deep">¡Es una cita, <span class="js-her-name">Mi Amor</span>!</h3>
+            <p class="text-sm sm:text-base text-dino-forest mt-2 leading-relaxed">
+              El 31 de diciembre a las 11:59 pm estaré a tu lado, tomándote de la mano para empezar el año juntos… y todos los que vengan después. 🦕💚🦖
+            </p>
+            <a id="nye-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-sm shadow-lg transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+              Enviar mi respuesta por WhatsApp
+            </a>
+            <p class="text-[11px] text-dino-moss mt-2">Si WhatsApp no se abrió solo, toca el botón verde 💚</p>
+          </div>
         </div>
       </section>
 
@@ -1209,7 +1306,7 @@
       const inputStr = toInputDateString(dateObj);
       const isToday = inputStr === toInputDateString(new Date());
       const isOrigin = inputStr === '2000-10-16';
-      
+
       let prefix = 'Cápsula del Tiempo • ';
       if (isToday) prefix = 'Hoy • ';
       if (isOrigin) prefix = '✨ Origen • ';
@@ -1274,7 +1371,7 @@
     document.getElementById('btn-copy-quote').addEventListener('click', () => {
       const quoteText = document.getElementById('daily-dedication-text').textContent;
       const fullMessage = `Para ${userConfig.herName} 🦕💚\n${quoteText}\n— ${userConfig.myName}`;
-      
+
       const tempTextArea = document.createElement('textarea');
       tempTextArea.value = fullMessage;
       tempTextArea.style.position = 'fixed';
@@ -1375,7 +1472,7 @@
       document.getElementById('letter-modal-emoji').textContent = letter.emoji;
       document.getElementById('letter-modal-tag').textContent = letter.tag;
       document.getElementById('letter-modal-title').textContent = letter.title;
-      
+
       const container = document.getElementById('letter-modal-content');
       container.innerHTML = '';
       letter.paragraphs.forEach(p => {
@@ -1497,12 +1594,12 @@
       if (eggTaps === MAX_TAPS) {
         const reward = dinoRewards[Math.floor(Math.random() * dinoRewards.length)];
         eggBtn.classList.add('hidden');
-        
+
         const rewardView = document.getElementById('egg-reward-view');
         document.getElementById('reward-dino-icon').innerHTML = reward.svg;
         document.getElementById('reward-title').textContent = reward.title;
         document.getElementById('reward-desc').innerHTML = `${reward.desc} Válido con <strong class="text-dino-mint">${userConfig.myName}</strong>.`;
-        
+
         document.getElementById('egg-phrase').textContent = `"${eggPhraseForDate(new Date())}"`;
         rewardView.classList.remove('hidden');
         document.getElementById('btn-reset-egg').classList.remove('hidden');
@@ -2161,6 +2258,96 @@
 
     refreshToday();
     setInterval(refreshToday, 60000);
+  })();
+  </script>
+
+  <!-- ===== INVITACIÓN DE AÑO NUEVO: SÍ / NO + WHATSAPP ===== -->
+  <script>
+  (() => {
+    // Número con código de Perú (51) + número. Cámbialo aquí si hace falta.
+    const WA_NUMBER = '51975360008';
+    const WA_TEXT = 'Quiero pasar toda mi vida contigo 💚';
+    const NYE_KEY = 'amor_jurasico_nye_v1';
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
+
+    const $ = id => document.getElementById(id);
+    const yesBtn = $('btn-nye-yes');
+    const noBtn = $('btn-nye-no');
+    const noMsg = $('nye-no-msg');
+    $('nye-wa-link').href = waUrl;
+
+    // Cada "No" hace que el botón huya, se encoja y el "Sí" crezca
+    const noLines = [
+      '¿Segura? 🥺 Piénsalo otra vez...',
+      'El dino se puso triste 🦕💧',
+      'Mira qué grande se puso el "Sí" 👀',
+      'Te prometo abrazos de cuello largo toda la noche 🤗',
+      '¡Ups! Esa opción se extinguió con el meteorito ☄️'
+    ];
+    let noCount = 0;
+    let yesScale = 1;
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      noMsg.textContent = noLines[Math.min(noCount, noLines.length) - 1];
+      yesScale = Math.min(yesScale + 0.18, 1.9);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noCount >= noLines.length) {
+        noBtn.classList.add('hidden');
+        return;
+      }
+      const x = Math.round((Math.random() * 2 - 1) * 110);
+      const y = Math.round((Math.random() * 2 - 1) * 35);
+      const s = Math.max(1 - noCount * 0.14, 0.5);
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    });
+
+    function showAnswer() {
+      $('nye-question').classList.add('hidden');
+      $('nye-answer').classList.remove('hidden');
+    }
+
+    yesBtn.addEventListener('click', () => {
+      try { localStorage.setItem(NYE_KEY, 'si'); } catch (e) {}
+      showAnswer();
+      triggerRawrShower(50);
+      setTimeout(() => triggerRawrShower(30), 900);
+
+      // Abre WhatsApp con el mensaje listo; si el navegador lo bloquea, redirige
+      const w = window.open(waUrl, '_blank');
+      if (!w) setTimeout(() => { window.location.href = waUrl; }, 1500);
+    });
+
+    // Si ya dijo que sí antes, se muestra la respuesta (sin volver a abrir WhatsApp)
+    try { if (localStorage.getItem(NYE_KEY) === 'si') showAnswer(); } catch (e) {}
+
+    // Cuenta regresiva al 31 de diciembre, 11:59 pm
+    function nyeTarget(now) {
+      let t = new Date(now.getFullYear(), 11, 31, 23, 59, 0);
+      if (now - t > 60000) t = new Date(now.getFullYear() + 1, 11, 31, 23, 59, 0);
+      return t;
+    }
+
+    function tickNye() {
+      const now = new Date();
+      const diff = nyeTarget(now) - now;
+      const label = $('nye-count-label');
+      if (diff <= 0) {
+        label.textContent = '🎆 ¡Es nuestro minuto mágico! 🎆';
+        ['nye-days', 'nye-hours', 'nye-mins', 'nye-secs'].forEach(id => $(id).textContent = '00');
+        return;
+      }
+      label.textContent = 'Faltan para nuestro minuto mágico';
+      const total = Math.floor(diff / 1000);
+      $('nye-days').textContent = Math.floor(total / 86400);
+      $('nye-hours').textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, '0');
+      $('nye-mins').textContent = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+      $('nye-secs').textContent = String(total % 60).padStart(2, '0');
+    }
+
+    tickNye();
+    setInterval(tickNye, 1000);
   })();
   </script>
 </body>
