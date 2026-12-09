@@ -4,6 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Pedir al navegador que no guarde la página vieja -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <!-- Una vez al día, recarga la página con una dirección nueva (?d=AAAAMMDD)
+       para que el navegador y GitHub Pages entreguen siempre la versión más reciente -->
+  <script>
+    (function () {
+      if (!/^https?:$/.test(location.protocol)) return;
+      var n = new Date();
+      var hoy = '' + n.getFullYear() + String(n.getMonth() + 1).padStart(2, '0') + String(n.getDate()).padStart(2, '0');
+      window.DINO_DIA = hoy;
+      try {
+        var params = new URLSearchParams(location.search);
+        if (params.get('d') !== hoy) {
+          params.set('d', hoy);
+          location.replace(location.pathname + '?' + params.toString() + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>Dino Amor-Jurásico — Contigo cada día, Naciste el 16/10/2000 & estuvimos un 21/12/2018</title>
 
   <!-- Tailwind CSS -->
@@ -487,6 +510,15 @@
             <figcaption class="font-serif italic text-center text-base mt-3">"...y también la última de mi historia." 💚</figcaption>
           </figure>
         </div>
+        <script>
+          // Las fotos también se piden de nuevo cada día (por si las cambias con el mismo nombre)
+          if (window.DINO_DIA) {
+            document.querySelectorAll('img[data-respaldo]').forEach(function (img) {
+              img.src = img.getAttribute('src') + '?d=' + window.DINO_DIA;
+              img.dataset.respaldo = img.dataset.respaldo + '?d=' + window.DINO_DIA;
+            });
+          }
+        </script>
 
         <div class="max-w-2xl mx-auto mt-8 text-center space-y-3 text-sm sm:text-base text-dino-sage leading-relaxed">
           <p>Me habría encantado conocer a la niña que fuiste, compartir juegos contigo y verte crecer hasta convertirte en la mujer que hoy admiro.</p>
@@ -1679,7 +1711,7 @@
 
     // ===== Rugido de amor: sonido de dinosaurio + "Te amo, Darcy" =====
     // Tu audio: voz.mp3 debe estar en la misma carpeta que index.html
-    const MI_AUDIO = 'voz.mp3';
+    const MI_AUDIO = 'voz.mp3' + (window.DINO_DIA ? '?d=' + window.DINO_DIA : ''); // se renueva cada día
     // Pon true si voz.mp3 tiene SOLO tu voz y quieres que antes suene el rugido
     const RUGIDO_ANTES = false;
     const FRASE_FINAL = 'Te amo, Darcy';
@@ -2325,7 +2357,10 @@
     }
 
     document.getElementById('btn-update-reload').addEventListener('click', () => {
-      location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+      const params = new URLSearchParams(location.search);
+      if (window.DINO_DIA) params.set('d', window.DINO_DIA);
+      params.set('v', Date.now());
+      location.replace(location.pathname + '?' + params.toString() + location.hash);
     });
     document.getElementById('btn-update-close').addEventListener('click', () => {
       toast.classList.remove('show');
